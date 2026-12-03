@@ -65,7 +65,18 @@ export const AuthStore = signalStore(
       /** Visualização da Fila Geral: Exige pertencer à equipe de almoxarifado ou tramitação */
       canAcessarFilaManutencao: computed(() =>
         userRoles().includes('almoxarifado') || userRoles().includes('tramitador')
-      )
+      ),
+
+      /** Visualização do menu e consulta de Inventário: admin, almoxarifado, tramitador ou manutencao */
+      canAcessarInventario: computed(() =>
+        userRoles().includes('admin') ||
+        userRoles().includes('almoxarifado') ||
+        userRoles().includes('tramitador') ||
+        userRoles().includes('manutencao')
+      ),
+      /** Gestão completa do Inventário (Tipos, Características, CRUD e Fotos): somente admin */
+      canGerenciarInventario: computed(() => userRoles().includes('admin'))
+
     };
   }),
 
@@ -299,22 +310,6 @@ export const AuthStore = signalStore(
                 currentUser: decoded
               });
             }
-            // const decoded = jwtDecode<IDecodedToken>(token);
-            // const expirationTime = (decoded.exp || 0) * 1000;
-            // const currentTime = new Date().getTime();
-
-            // Se expirou, destrói e manda para o login
-            // if (currentTime >= expirationTime) {
-            //   localStorage.removeItem('jwt-token');
-            //   // O store.logout() (se definido nos métodos) garante a rota e limpeza
-            //   patchState(store, initialState);
-            // } else {
-            //   // Se é válido, hidrata a Store (O App acorda logado!)
-            //   patchState(store, {
-            //     token: token,
-            //     currentUser: decoded
-            //   });
-            // }
           } catch (err) {
             localStorage.removeItem('jwt-token');
             patchState(store, initialState);

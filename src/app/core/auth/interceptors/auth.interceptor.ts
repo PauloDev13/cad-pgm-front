@@ -41,21 +41,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     });
   }
 
-  // Cria uma variável que recebe uma cópia requisição (Req e imutável)
-  // let authReq = req;
-
-  // Se houver token, anexa em TODAS as requisições (Java + Python)
-  // if (token) {
-  //   // Faz um clone da requisição e passar o token no cabeçalho com o prefixo "Bearer"
-  //   authReq = req.clone({
-  //     setHeaders: {
-  //       Authorization: `Bearer ${token}`
-  //     }
-  //   });
-  // }
-
-  // const isLoginRequest = req.url.includes('/auth/login');
-
   return next(authReq).pipe(
     catchError((error: HttpErrorResponse) => {
 
@@ -112,8 +97,12 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       // 5. LIMITE DE PAYLOAD (Status 413)
       // =========================================================================
       if (error.status === 413) {
+        const isInventario = req.url.includes('/api/v1/inventario/');
+
         notificationService.warning(
-          'Os arquivos enviados excedem o limite máximo permitido de 20 MB',
+          isInventario
+            ? 'A imagem selecionada excede o limite máximo permitido de 1.5 MB'
+            : 'Os arquivos enviados excedem o limite máximo permitido de 20 MB',
           'Tamanho de arquivo');
 
         // Criamos uma propriedade 'globalHandled' para avisar o restante do sistema.

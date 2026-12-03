@@ -49,7 +49,6 @@ export interface CategoriaDemandaResponseDTO {
 /**
  * SUBCATEGORIA MODELO
  */
-
 export interface SubcategoriaResponseDTO {
   id: number;
   categoriaId: number;
