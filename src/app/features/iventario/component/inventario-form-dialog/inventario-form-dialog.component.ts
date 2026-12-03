@@ -70,7 +70,6 @@ import { InventarioFotoPreviewComponent } from '../inventario-foto-preview/inven
               <mat-label>Número do Tombo</mat-label>
               <input
                 matInput
-                maxlength="50"
                 [formField]="itemForm.numeroTombo"
                 placeholder="Ex: PGM-001234"
               />

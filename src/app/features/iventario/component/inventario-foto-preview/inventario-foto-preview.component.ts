@@ -1,13 +1,22 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
-import { InventarioService } from '../../services/inventario.service';
-import { NotificationService } from '../../../../shared/service/NotificationSnackbar.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { validarArquivoFotoInventario } from '../../utils/imagem-validacao.util';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  untracked
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { url } from '@angular-devkit/schematics';
+import { InventarioService } from '../../services/inventario.service';
+import { NotificationService } from '../../../../shared/service/NotificationSnackbar.service';
+import { validarArquivoFotoInventario } from '../../utils/imagem-validacao.util';
 
 @Component({
   selector: 'app-inventario-foto-preview',
@@ -25,12 +34,15 @@ import { url } from '@angular-devkit/schematics';
         class="relative w-full h-52 rounded-xl border-2 border-dashed border-gray-300 bg-gray-50
                flex items-center justify-center overflow-hidden"
       >
-        @let url = displayUrl();
+        @let fotoUrl = displayUrl();
 
         @if (isLoadingFoto()) {
           <mat-spinner diameter="36" />
-        } @else if (displayUrl()) {
-          <img [src]="url" alt="Foto do bem patrimonial" class="w-full h-full object-contain bg-white" />
+        } @else if (fotoUrl) {
+          <img
+            [src]="fotoUrl"
+            alt="Foto do bem patrimonial"
+            class="w-full h-full object-contain bg-white" />
         } @else {
           <div class="flex flex-col items-center text-gray-400 px-4 text-center">
             <mat-icon class="!text-5xl !w-12 !h-12 mb-1">inventory_2</mat-icon>
@@ -103,30 +115,34 @@ export class InventarioFotoPreviewComponent {
   // Signals
   readonly isLoadingFoto = signal(false);
   protected readonly localPreviewUrl = signal<string | null>(null);
-  protected readonly url = url;
+  private readonly remoteObjectUrl = signal<string | null>(null);
+
+  // Computed
+  readonly displayUrl = computed(() => this.localPreviewUrl() ?? this.remoteObjectUrl());
+
   // Injeção de dependências
   private readonly inventarioService = inject(InventarioService);
   private readonly notificationService = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly remoteObjectUrl = signal<string | null>(null);
 
 
   constructor() {
-    effect(() => {
+    effect((onCleanup) => {
       const id = this.itemId();
       const temFoto = this.possuiFoto();
       this.refreshKey();
 
-      this.revogarUrl('remote');
+      // Lê e revoga sem registrar remoteObjectUrl como dependência deste effect()
+      untracked(() => this.revogarUrl('remote'));
 
       if (!id || !temFoto) {
+        this.isLoadingFoto.set(false);
         return;
       }
 
       this.isLoadingFoto.set(true);
-      this.inventarioService
-        .obterFotoBlob(id)
-        .pipe(takeUntilDestroyed(this.destroyRef))
+
+      const sub = this.inventarioService.obterFotoBlob(id)
         .subscribe({
           next: (blob) => {
             this.revogarUrl('remote');
@@ -135,6 +151,9 @@ export class InventarioFotoPreviewComponent {
           },
           error: () => this.isLoadingFoto.set(false)
         });
+
+      // Cancela requisição anterior se itemId/possuiFoto/refreshKey mudar ou ao destruir
+      onCleanup(() => sub.unsubscribe());
     });
 
     this.destroyRef.onDestroy(() => {
@@ -143,13 +162,12 @@ export class InventarioFotoPreviewComponent {
     });
   }
 
-  readonly displayUrl = () => this.localPreviewUrl() ?? this.remoteObjectUrl();
-
   onFileChange(event: Event, inputEl: HTMLInputElement) {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file) return;
 
     const validacao = validarArquivoFotoInventario(file);
+    
     if (!validacao.valida) {
       this.notificationService.warning(validacao.erro!, 'Imagem inválida');
       inputEl.value = '';
@@ -170,6 +188,7 @@ export class InventarioFotoPreviewComponent {
   private revogarUrl(tipo: 'remote' | 'local') {
     const sig = tipo === 'remote' ? this.remoteObjectUrl : this.localPreviewUrl;
     const url = sig();
+
     if (url?.startsWith('blob:')) {
       URL.revokeObjectURL(url);
     }

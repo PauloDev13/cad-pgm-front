@@ -105,7 +105,6 @@ import { InventarioFotoPreviewComponent } from '../inventario-foto-preview/inven
         Fechar
       </button>
     </mat-dialog-actions>
-    \`
   `,
   styles: ``
 })

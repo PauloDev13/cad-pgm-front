@@ -50,7 +50,6 @@ import { FieldWrapperComponent } from '../../../../shared/layout/component/field
             <mat-label>Nome</mat-label>
             <input
               matInput
-              maxlength="100"
               [formField]="tipoForm.nome"
               placeholder="Ex: Cadeira Giratória, Mesa em L, Armário"
             />
@@ -64,7 +63,6 @@ import { FieldWrapperComponent } from '../../../../shared/layout/component/field
             <textarea
               matInput
               rows="3"
-              maxlength="255"
               [formField]="tipoForm.descricao"
               placeholder="Breve detalhamento sobre esta categoria de mobiliário"
             ></textarea>

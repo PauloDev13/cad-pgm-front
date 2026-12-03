@@ -44,7 +44,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(authReq).pipe(
     catchError((error: HttpErrorResponse) => {
 
-      if (error.error instanceof Blob) {
+      if (error.error instanceof Blob && req.url.includes('/servidores/')) {
         try {
           error.error.text().then((text: string) => {
             notificationService.warning('Servidor sem foto cadastrada ' + text);

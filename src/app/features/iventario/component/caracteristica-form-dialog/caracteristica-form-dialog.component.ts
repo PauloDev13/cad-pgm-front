@@ -86,7 +86,6 @@ export interface CaracteristicaDialogData {
             <mat-label>Descrição</mat-label>
             <input
               matInput
-              maxlength="150"
               [formField]="caracForm.descricao"
               placeholder="Ex: Couro sintético preto com braços reguláveis"
             />

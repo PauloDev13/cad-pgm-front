@@ -241,7 +241,53 @@ import {
           </div>
         </div>
       }
-      <!-- Menu Relatórios-->
+
+      <!-- MENU INVENTÁRIO -->
+      @if (authStore.canAcessarInventario()) {
+        <div class="flex flex-col">
+          <app-button-sidebar
+            label="Inventário"
+            [onOpen]="isOpen()"
+            iconMenu="inventory_2"
+            [onOpenMenus]="openMenus()"
+            toolTips="Inventário do Mobiliário"
+            menuKey="inventario"
+            (toggleSubmenu)="toggleSubmenu('inventario')"
+          />
+          <div
+            class="overflow-hidden transition-all duration-300 ease-in-out flex flex-col"
+            [class.max-h-0]="!openMenus()['inventario']"
+            [class.max-h-60]="openMenus()['inventario']"
+          >
+            <app-link-sidebar
+              toolTip="Itens Patrimoniais"
+              link="/inventario/itens"
+              [onOpen]="isOpen()"
+              label="Itens Patrimoniais"
+              icon="qr_code_2"
+            />
+
+            @if (authStore.canGerenciarInventario()) {
+              <app-link-sidebar
+                toolTip="Tipos de Bem"
+                link="/inventario/tipos-movel"
+                [onOpen]="isOpen()"
+                label="Tipos de Bem"
+                icon="category"
+              />
+
+              <app-link-sidebar
+                toolTip="Características"
+                link="/inventario/caracteristicas"
+                [onOpen]="isOpen()"
+                label="Características"
+                icon="list_alt"
+              />
+            }
+          </div>
+        </div>
+      }
+      <!-- MENU RELATÓRIOS-->
       @if (authStore.canManager()) {
         <div class="flex flex-col">
           <app-button-sidebar
@@ -253,7 +299,7 @@ import {
             menuKey="relatorios"
             (toggleSubmenu)="toggleSubmenu('relatorios')"
           />
-          <!-- Submenu Relatórios-->
+          <!-- SUBMENUS RELATÓRIOS -->
           <div
             class="overflow-hidden transition-all duration-300 ease-in-out flex flex-col"
             [class.max-h-0]="!openMenus()['relatorios']"
