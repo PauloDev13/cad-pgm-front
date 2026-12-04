@@ -1,20 +1,24 @@
-export enum AndarCodigo {
-  TERREO = 'TERREO',
-  PRIMEIRO_ANDAR = 'PRIMEIRO_ANDAR'
-}
+export const AndarCodigo = {
+  TERREO: 'TERREO',
+  PRIMEIRO_ANDAR: 'PRIMEIRO_ANDAR'
+} as const;
+
+export type AndarCodigo = (typeof AndarCodigo)[keyof typeof AndarCodigo];
 
 export const ANDAR_LABELS: Record<AndarCodigo, string> = {
   [AndarCodigo.TERREO]: 'Térreo',
   [AndarCodigo.PRIMEIRO_ANDAR]: 'Primeiro andar'
 };
 
-export enum EstadoChamado {
-  ABERTO = 'ABERTO',
-  ATRIBUIDO = 'ATRIBUIDO',
-  EM_ATENDIMENTO = 'EM_ATENDIMENTO',
-  CONCLUIDO = 'CONCLUIDO',
-  CANCELADO = 'CANCELADO'
-}
+export const EstadoChamado = {
+  ABERTO: 'ABERTO',
+  ATRIBUIDO: 'ATRIBUIDO',
+  EM_ATENDIMENTO: 'EM_ATENDIMENTO',
+  CONCLUIDO: 'CONCLUIDO',
+  CANCELADO: 'CANCELADO'
+} as const;
+
+export type EstadoChamado = (typeof EstadoChamado)[keyof typeof EstadoChamado];
 
 export const ESTADO_CHAMADO_LABELS: Record<EstadoChamado, string> = {
   [EstadoChamado.ABERTO]: 'Aberto',
@@ -24,21 +28,25 @@ export const ESTADO_CHAMADO_LABELS: Record<EstadoChamado, string> = {
   [EstadoChamado.CANCELADO]: 'Cancelado'
 };
 
-export enum EventoHistoricoChamado {
-  CRIACAO = 'CRIACAO',
-  ATRIBUICAO = 'ATRIBUICAO',
-  REATRIBUICAO = 'REATRIBUICAO',
-  INICIO_ATENDIMENTO = 'INICIO_ATENDIMENTO',
-  CONCLUSAO = 'CONCLUSAO',
-  CANCELAMENTO = 'CANCELAMENTO'
-}
+export const EventoHistoricoChamado = {
+  CRIACAO: 'CRIACAO',
+  ATRIBUICAO: 'ATRIBUICAO',
+  REATRIBUICAO: 'REATRIBUICAO',
+  INICIO_ATENDIMENTO: 'INICIO_ATENDIMENTO',
+  CONCLUSAO: 'CONCLUSAO',
+  CANCELAMENTO: 'CANCELAMENTO'
+} as const;
 
-export enum PrioridadeChamado {
-  BAIXA = 'BAIXA',
-  MEDIA = 'MEDIA',
-  ALTA = 'ALTA',
-  URGENTE = 'URGENTE'
-}
+export type EventoHistoricoChamado = (typeof EventoHistoricoChamado)[keyof typeof EventoHistoricoChamado];
+
+export const PrioridadeChamado = {
+  BAIXA: 'BAIXA',
+  MEDIA: 'MEDIA',
+  ALTA: 'ALTA',
+  URGENTE: 'URGENTE'
+} as const;
+
+export type PrioridadeChamado = (typeof PrioridadeChamado)[keyof typeof PrioridadeChamado];
 
 export const PRIORIDADE_CHAMADO_LABELS: Record<PrioridadeChamado, string> = {
   [PrioridadeChamado.BAIXA]: 'Baixa',
@@ -47,11 +55,13 @@ export const PRIORIDADE_CHAMADO_LABELS: Record<PrioridadeChamado, string> = {
   [PrioridadeChamado.URGENTE]: 'Urgente'
 };
 
-export enum TipoExecutorChamado {
-  EQUIPE_PROPRIA = 'EQUIPE_PROPRIA',
-  EQUIPE_CONTRATADA = 'EQUIPE_CONTRATADA',
-  OUTROS = 'OUTROS'
-}
+export const TipoExecutorChamado = {
+  EQUIPE_PROPRIA: 'EQUIPE_PROPRIA',
+  EQUIPE_CONTRATADA: 'EQUIPE_CONTRATADA',
+  OUTROS: 'OUTROS'
+} as const;
+
+export type TipoExecutorChamado = (typeof TipoExecutorChamado)[keyof typeof TipoExecutorChamado];
 
 export const TIPO_EXECUTOR_CHAMADO_LABELS: Record<TipoExecutorChamado, string> = {
   [TipoExecutorChamado.EQUIPE_PROPRIA]: 'Equipe própria',

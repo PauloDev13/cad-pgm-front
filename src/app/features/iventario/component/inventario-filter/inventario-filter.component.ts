@@ -45,7 +45,7 @@ import { EstadoConservacao } from '../../models/inventario-enums.model';
           <!-- Busca Rápida por Tombo Exato -->
           <div class="flex items-center gap-2">
             <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-48 sm:w-56">
-              <mat-label>Tombo Exato</mat-label>
+              <mat-label>Nº Exato do Tombo</mat-label>
               <input
                 matInput
                 [value]="tomboExatoInput()"
@@ -61,7 +61,7 @@ import { EstadoConservacao } from '../../models/inventario-enums.model';
               [disabled]="!tomboExatoInput().trim() || isBuscandoTombo()"
               (click)="buscarPorTomboExato()"
               matTooltip="Consultar item pelo número de tombo exato"
-              class="!rounded-3xl !bg-blue-600 !text-white !h-10 disabled:!bg-gray-200 disabled:!text-gray-400"
+              class="!rounded-3xl w-60 !bg-blue-600 !text-white !h-10 disabled:!bg-gray-200 disabled:!text-gray-400"
             >
               <mat-icon class="!mr-1">search</mat-icon>
               Buscar Tombo
@@ -74,7 +74,7 @@ import { EstadoConservacao } from '../../models/inventario-enums.model';
             (click)="limparFiltros()"
             class="!border-blue-600 !text-blue-600 !rounded-3xl hover:!bg-blue-50 transition-colors !h-10"
           >
-            <mat-icon>delete_sweep</mat-icon>
+            <mat-icon class="!ml-1">delete_sweep</mat-icon>
             Limpar Filtros
           </button>
         </div>
@@ -245,6 +245,7 @@ export class InventarioFilterComponent implements OnInit {
 
   buscarPorTomboExato() {
     const tombo = this.tomboExatoInput().trim();
+
     if (!tombo) return;
 
     this.isBuscandoTombo.set(true);
@@ -259,7 +260,7 @@ export class InventarioFilterComponent implements OnInit {
         error: (err) => {
           if (err?.status === 404) {
             this.notificationService.warning(
-              `Nenhum item patrimonial encontrado para o tombo "${tombo}".`,
+              `Nenhum ativo patrimonial encontrado para o tombo "${tombo}".`,
               'Consulta por Tombo'
             );
             return;

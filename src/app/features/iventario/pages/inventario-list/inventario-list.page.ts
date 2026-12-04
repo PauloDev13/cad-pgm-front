@@ -50,7 +50,7 @@ import {
             (click)="abrirModalFormulario()"
           >
             <mat-icon class="!mr-1">add</mat-icon>
-            Novo Item
+            Novo Ativo
           </button>
         }
       </div>

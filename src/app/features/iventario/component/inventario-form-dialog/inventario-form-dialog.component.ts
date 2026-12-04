@@ -49,7 +49,11 @@ import { InventarioFotoPreviewComponent } from '../inventario-foto-preview/inven
         <mat-icon>{{ editingId() ? 'edit' : 'inventory' }}</mat-icon>
         {{ editingId() ? 'Editar Item Patrimonial' : 'Cadastrar Item Patrimonial' }}
       </h2>
-      <button mat-icon-button mat-dialog-close class="!bg-blue-600 !text-white !rounded-full !w-8 !h-8">
+      <button
+        mat-icon-button
+        mat-dialog-close
+        class="!w-8 !h-8 !flex !items-center !justify-center !bg-blue-600 hover:!bg-blue-500 !text-white !rounded-full"
+      >
         <mat-icon class="!scale-90">close</mat-icon>
       </button>
     </div>

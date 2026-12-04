@@ -21,10 +21,11 @@ import { InventarioFotoPreviewComponent } from '../inventario-foto-preview/inven
   template: `
     <div class="flex justify-between items-center px-6 pt-4 pb-3 border-b border-gray-200">
       <div>
-        <span class="text-xs font-mono font-bold text-gray-500 uppercase">
+        <h2 class="text-xl font-bold text-blue-700 m-0">Detalhes do Ativo</h2>
+        <!--        <h2 class="text-xl font-bold text-gray-700 m-0">{{ item.tipoMovelNome }}</h2>-->
+        <span class="text-base font-mono font-bold text-gray-700 uppercase">
           TOMBO Nº {{ item.numeroTombo }}
         </span>
-        <h2 class="text-xl font-bold text-blue-700 m-0">{{ item.tipoMovelNome }}</h2>
       </div>
       <button
         mat-icon-button
@@ -44,7 +45,7 @@ import { InventarioFotoPreviewComponent } from '../inventario-foto-preview/inven
       />
 
       <!-- Badges de Estado e Status -->
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap my-2 items-center gap-2">
         <span
           [class]="getEstadoBadgeClass(item.estadoConservacao)"
           class="px-3 py-1 rounded-full text-xs font-semibold"
@@ -65,7 +66,7 @@ import { InventarioFotoPreviewComponent } from '../inventario-foto-preview/inven
       <!-- Dados Principais -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
         <div>
-          <span class="text-xs text-gray-500 font-medium">Tipo de Bem</span>
+          <span class="text-xs text-gray-500 font-medium">Tipo de Ativo</span>
           <p class="font-semibold text-gray-800 m-0">{{ item.tipoMovelNome }}</p>
         </div>
 
@@ -87,7 +88,7 @@ import { InventarioFotoPreviewComponent } from '../inventario-foto-preview/inven
 
       <!-- Observação -->
       <div>
-        <h4 class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1">Observação</h4>
+        <h4 class="text-xs font-bold text-blue-700 uppercase tracking-wider my-1 ">Observação</h4>
         <p class="text-sm text-gray-700 bg-white p-3 rounded-lg border border-gray-200 whitespace-pre-wrap m-0">
           {{ item.observacao || 'Nenhuma observação registrada.' }}
         </p>

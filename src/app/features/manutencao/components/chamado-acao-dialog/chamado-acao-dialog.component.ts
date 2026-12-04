@@ -105,14 +105,6 @@ export interface DialogAcaoData {
 
       <!-- 2. INICIAR ATENDIMENTO -->
       @if (data.tipo === 'INICIAR') {
-        <!--        <app-form-fluxo-chamado-->
-          <!--          titleMessage="Confirma o início dos reparos técnicos para este chamado?"-->
-          <!--          label="Observações Iniciais (Opcional)"-->
-          <!--          [rowsValue]="3"-->
-          <!--          placeholder="Ex: Deslocando-se para o local"-->
-          <!--          [fieldValue]="formIniciar.observacao()"-->
-          <!--          [formControlField]="formIniciar.observacao"-->
-          <!--        />-->
         <form autocomplete="off" class="flex flex-col gap-4">
           <p class="text-xs text-gray-600 font-medium m-0">
             Selecione quem será o responsável por executar o serviço solicitado neste chamado.
@@ -204,7 +196,7 @@ export class ChamadoAcaoDialogComponent implements OnInit {
 
   // Signals
   readonly servidoresDisponiveis = signal<ResponsavelComboResponseDTO[]>([]);
-  readonly numerosRequisicao = signal<string[]>([]);
+  numerosRequisicao = signal<string[]>([]);
 
   // Variáveis
   readonly TipoExecutorChamado = TipoExecutorChamado;

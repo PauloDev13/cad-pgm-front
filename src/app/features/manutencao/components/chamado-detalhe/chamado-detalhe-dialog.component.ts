@@ -18,7 +18,9 @@ import { ChamadoDetalheResponseDTO } from '../../models/manutencao-chamado.model
     @if (store.chamadoDetalhe(); as chamado) {
       <div class="flex justify-between items-center px-6 pt-4 pb-2 border-b border-b-gray-300">
         <div>
-          <span class="text-xs font-mono font-bold text-gray-800 uppercase">PROTOCOLO: {{ chamado.protocolo }}</span>
+          <span class="text-xs font-mono font-bold text-gray-800 uppercase">
+            PROTOCOLO: {{ chamado.protocolo }}
+          </span>
           <h2 class="text-xl font-bold text-blue-600 m-0">{{ chamado.tipoServicoNome }}</h2>
         </div>
         <button

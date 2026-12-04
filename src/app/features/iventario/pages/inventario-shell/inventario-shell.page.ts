@@ -19,7 +19,7 @@ import { MatIconModule } from '@angular/material/icon';
     MatIconModule
   ],
   template: `
-    <div class="bg-gray-50 rounded-2xl p-4 md:p-6 mx-auto max-w-7xl w-full h-full flex flex-col min-h-0">
+    <div class="bg-gray-50 rounded-2xl p-4 md:p-6 mx-auto  w-full h-full flex flex-col min-h-0">
       <div class="mb-4 shrink-0">
         <h1 class="text-xl md:text-2xl font-bold text-blue-800 leading-tight m-0">
           Inventário do Mobiliário
@@ -69,8 +69,16 @@ export class InventarioShellPage {
 
     if (this.authStore.canGerenciarInventario()) {
       base.push(
-        { label: 'Tipos de Bem', link: '/inventario/tipos-movel', icon: 'category' },
-        { label: 'Características', link: '/inventario/caracteristicas', icon: 'list_alt' }
+        {
+          label: 'Tipos de Ativo',
+          link: '/inventario/tipos-movel',
+          icon: 'category'
+        },
+        {
+          label: 'Características',
+          link: '/inventario/caracteristicas',
+          icon: 'list_alt'
+        }
       );
     }
     return base;
