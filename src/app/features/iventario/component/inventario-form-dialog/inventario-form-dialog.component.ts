@@ -25,6 +25,7 @@ import {
   CustomAutocompleteComponent
 } from '../../../../shared/components/custom-autocomplete/custom-autocomplete.component';
 import { InventarioFotoPreviewComponent } from '../inventario-foto-preview/inventario-foto-preview.component';
+import { NgxMaskDirective } from 'ngx-mask';
 
 @Component({
   selector: 'app-inventario-form-dialog',
@@ -41,7 +42,8 @@ import { InventarioFotoPreviewComponent } from '../inventario-foto-preview/inven
     FieldWrapperComponent,
     FormField,
     CustomAutocompleteComponent,
-    InventarioFotoPreviewComponent
+    InventarioFotoPreviewComponent,
+    NgxMaskDirective
   ],
   template: `
     <div class="flex justify-between items-center px-6 pt-4 pb-2 border-b border-gray-200">
@@ -74,8 +76,12 @@ import { InventarioFotoPreviewComponent } from '../inventario-foto-preview/inven
               <mat-label>Número do Tombo</mat-label>
               <input
                 matInput
+                mask="99999"
+                prefix="PGM-"
+                [instantPrefix]="true"
+                [dropSpecialCharacters]="false"
                 [formField]="itemForm.numeroTombo"
-                placeholder="Ex: PGM-001234"
+                placeholder="Ex: 00123"
               />
             </mat-form-field>
           </app-field-wrapper>
