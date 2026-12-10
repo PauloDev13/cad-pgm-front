@@ -103,3 +103,16 @@ export const roleGuard: CanActivateFn = (route) => {
   notificationService.warning('Você não tem permissão para acessar esta tela.', 'Acesso Negado');
   return router.createUrlTree(['/home']);
 };
+
+export const gestaoManutencaoGuard: CanActivateFn = () => {
+  const authStore = inject(AuthStore);
+  const router = inject(Router);
+  const notificationService = inject(NotificationService);
+
+  if (authStore.canManager() || authStore.canTramitarManutencao()) {
+    return true;
+  }
+
+  notificationService.warning('Você não tem permissão para acessar esta tela.', 'Acesso Negado');
+  return router.createUrlTree(['/home']);
+};

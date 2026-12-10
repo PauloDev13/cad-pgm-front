@@ -30,5 +30,11 @@ export const MANUTENCAO_ROUTES: Routes = [
     canActivate: [roleGuard],
     data: { role: 'admin' },
     loadComponent: () => import('./pages/manutencao-catalogo/manutencao-catalogo.page')
+  },
+  {
+    path: 'salas',
+    title: 'Cadastro de Salas | Manutenção PGM Natal',
+    canActivate: [roleGuard],
+    loadComponent: () => import('./pages/manutencao-salas/manutencao-salas.page')
   }
 ];

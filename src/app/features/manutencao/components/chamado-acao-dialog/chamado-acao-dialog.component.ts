@@ -21,7 +21,7 @@ import {
   initialCancelarChamado,
   initialConcluirChamado,
   initialIniciarAtendimento
-} from '../../utils/manutencao-form.schemas';
+} from '../../utils/manutencao-form.schema';
 import { ManutencaoChamadoService } from '../../services/manutencao-chamado.service';
 import { ResponsavelComboResponseDTO } from '../../models/manutencao-chamado.model';
 import { FormFluxoChamadoComponent } from '../../utils/form-fluxo-chamado.component';

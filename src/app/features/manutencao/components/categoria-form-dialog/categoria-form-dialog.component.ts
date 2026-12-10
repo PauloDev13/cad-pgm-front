@@ -13,7 +13,7 @@ import {
   categoriaDemandaSchema,
   formCategoriaDemanda,
   initialCategoriaDemanda
-} from '../../utils/manutencao-form.schemas';
+} from '../../utils/manutencao-form.schema';
 import { ManutencaoStore } from '../../state/manutencao.store';
 
 @Component({
@@ -126,15 +126,13 @@ import { ManutencaoStore } from '../../state/manutencao.store';
   `
 })
 export class CategoriaFormDialogComponent implements OnInit {
-  protected readonly store = inject(ManutencaoStore);
-  private readonly dialogRef = inject(MatDialogRef<CategoriaFormDialogComponent>);
-  private readonly data = inject<CategoriaDemandaResponseDTO | null>(MAT_DIALOG_DATA);
-
-  readonly isEdit = !!(this.data && this.data?.id);
-
   readonly categoriaForm = form<CategoriaDemandaModel>(
     formCategoriaDemanda, categoriaDemandaSchema
   );
+  protected readonly store = inject(ManutencaoStore);
+  private readonly dialogRef = inject(MatDialogRef<CategoriaFormDialogComponent>);
+  private readonly data = inject<CategoriaDemandaResponseDTO | null>(MAT_DIALOG_DATA);
+  readonly isEdit = !!(this.data && this.data?.id);
 
   ngOnInit() {
     if (this.data && this.data?.id) {

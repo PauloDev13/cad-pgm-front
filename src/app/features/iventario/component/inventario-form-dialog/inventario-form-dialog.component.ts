@@ -76,12 +76,10 @@ import { NgxMaskDirective } from 'ngx-mask';
               <mat-label>Número do Tombo</mat-label>
               <input
                 matInput
-                mask="99999"
-                prefix="PGM-"
-                [instantPrefix]="true"
-                [dropSpecialCharacters]="false"
+                mask="9999999999"
+                (blur)="formatarNumeroTombo()"
                 [formField]="itemForm.numeroTombo"
-                placeholder="Ex: 00123"
+                placeholder="Ex: 0000000123"
               />
             </mat-form-field>
           </app-field-wrapper>
@@ -276,7 +274,7 @@ export class InventarioFormDialogComponent implements OnInit {
     await submit(this.itemForm, async (formValues) => {
       const raw = formValues().value();
       const payload: InventarioRequest = {
-        numeroTombo: raw.numeroTombo.trim(),
+        numeroTombo: this.formatarNumeroTombo(),
         tipoMovelId: raw.tipoMovelId!,
         descricaoCaracteristicaId: raw.descricaoCaracteristicaId!,
         andar: raw.andar!,
@@ -344,6 +342,20 @@ export class InventarioFormDialogComponent implements OnInit {
 
   fechar() {
     this.dialogRef.close(this.houveMutacao());
+  }
+
+  // Inclui zeros a esquerda do número digitado até completar dez dígitos
+  formatarNumeroTombo(): string {
+    const field = this.itemForm.numeroTombo();
+    const value = field.value().trim();
+
+    if (!value) return '';
+
+    const numeroFormatado = value.padStart(10, '0');
+
+    field.value.set(numeroFormatado);
+
+    return numeroFormatado;
   }
 
   private hidratarEdicao(item: InventarioResponse) {

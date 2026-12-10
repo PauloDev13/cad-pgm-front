@@ -10,7 +10,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { form, FormField, submit } from '@angular/forms/signals';
 import { FieldWrapperComponent } from '../../../../shared/layout/component/field-wrapper/field-wrapper.component';
 import { TipoServicoDialogData, TipoServicoModel } from '../../models/manutencao-catalogo.model';
-import { formTipoServico, initialTipoServico, tipoServicoSchema } from '../../utils/manutencao-form.schemas';
+import { formTipoServico, initialTipoServico, tipoServicoSchema } from '../../utils/manutencao-form.schema';
 import { ManutencaoStore } from '../../state/manutencao.store';
 import {
   CustomAutocompleteComponent

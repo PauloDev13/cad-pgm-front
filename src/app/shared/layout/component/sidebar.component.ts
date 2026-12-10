@@ -237,6 +237,14 @@ import {
                 label="Catálogo"
                 icon="category"
               />
+
+              <app-link-sidebar
+                toolTip="Cadastro de Salas"
+                link="/manutencao/salas"
+                [onOpen]="isOpen()"
+                label="Salas"
+                icon="meeting_room"
+              />
             }
           </div>
         </div>
@@ -363,33 +371,28 @@ import {
   `
 })
 export class SidebarComponent {
-  protected readonly authStore = inject(AuthStore);
-  private readonly injector = inject(Injector);
-  private readonly router = inject(Router);
-  private readonly dialog = inject(MatDialog);
-
   // Recebe o estado do layout pai
   isOpen = input.required<boolean>();
-
   // Signal que mapeia qual submenu está aberto
   openMenus = signal<Record<string, boolean>>({
     gerenciamento: false,
     cadastros: false,
     permissoes: false,
+    manutencao: false,
     relatorios: false
   });
-
+  /** Submenu 'Fila Geral': Apenas Almoxarifado + Tramitador */
+  readonly canAcessarFilaGeral = computed(() =>
+    this.isAlmoxarifadoTramitador()
+  );
+  protected readonly authStore = inject(AuthStore);
   // Retorna verdadeiro se o usuário logado é admin
   canManager = this.authStore.canManager;
-
-  // ==========================================
-  // REGRAS RBAC PARA O MÓDULO DE MANUTENÇÃO
   // ==========================================
   /** Operador do Almoxarifado: exige ambas as roles 'almoxarifado' E 'tramitador' */
   readonly isAlmoxarifadoTramitador = computed(() =>
     this.authStore.isAlmoxarifado() && this.authStore.isTramitador()
   );
-
   /** Solicitante: Não é 'admin', não é 'almoxarifado' e possui a role 'manutencao' */
   readonly isSolicitanteManutencao = computed(() =>
     !this.authStore.canManager() &&
@@ -397,27 +400,25 @@ export class SidebarComponent {
     this.authStore.isManutencao()
   );
 
+  // ==========================================
+  // REGRAS RBAC PARA O MÓDULO DE MANUTENÇÃO
   /** Visualização do Menu Principal 'Manutenção' */
   readonly canAcessarMenuManutencao = computed(() =>
     this.authStore.canManager() ||
     this.isAlmoxarifadoTramitador() ||
     this.isSolicitanteManutencao()
   );
-
   /** Submenu 'Meus Chamados': Admin OU Solicitante */
   readonly canAcessarMeusChamados = computed(() =>
     this.authStore.canManager() || this.isSolicitanteManutencao()
   );
-
-  /** Submenu 'Fila Geral': Apenas Almoxarifado + Tramitador */
-  readonly canAcessarFilaGeral = computed(() =>
-    this.isAlmoxarifadoTramitador()
-  );
-
   /** Submenus 'Indicadores' e 'Catálogo': Admin OU Almoxarifado + Tramitador */
   readonly canAcessarGestaoManutencao = computed(() =>
     this.authStore.canManager() || this.isAlmoxarifadoTramitador()
   );
+  private readonly injector = inject(Injector);
+  private readonly router = inject(Router);
+  private readonly dialog = inject(MatDialog);
 
   toggleSubmenu(menu: string) {
     this.openMenus.update((menus) => ({

@@ -10,11 +10,7 @@ import { form, FormField, submit } from '@angular/forms/signals';
 import { FieldWrapperComponent } from '../../../../shared/layout/component/field-wrapper/field-wrapper.component';
 import { ManutencaoStore } from '../../state/manutencao.store';
 import { AndarCodigo, PRIORIDADE_CHAMADO_LABELS, PrioridadeChamado } from '../../models/manutencao-enums.model';
-import {
-  aberturaChamadoSchema,
-  formAberturaChamado,
-  initialAberturaChamado
-} from '../../utils/manutencao-form.schemas';
+import { aberturaChamadoSchema, formAberturaChamado, initialAberturaChamado } from '../../utils/manutencao-form.schema';
 import {
   CustomAutocompleteComponent
 } from '../../../../shared/components/custom-autocomplete/custom-autocomplete.component';

@@ -11,7 +11,7 @@ import { FieldWrapperComponent } from '../../../../shared/layout/component/field
 import { form, FormField, submit } from '@angular/forms/signals';
 import { ManutencaoStore } from '../../state/manutencao.store';
 import { SubcategoriaDialogData, SubcategoriaModel } from '../../models/manutencao-catalogo.model';
-import { formSubcategoria, initialSubcategoria, subcategoriaSchema } from '../../utils/manutencao-form.schemas';
+import { formSubcategoria, initialSubcategoria, subcategoriaSchema } from '../../utils/manutencao-form.schema';
 import {
   CustomAutocompleteComponent
 } from '../../../../shared/components/custom-autocomplete/custom-autocomplete.component';
