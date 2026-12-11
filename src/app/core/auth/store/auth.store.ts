@@ -58,13 +58,19 @@ export const AuthStore = signalStore(
       isManutencao: computed(() => userRoles().includes('manutencao')),
       isAlmoxarifado: computed(() => userRoles().includes('almoxarifado')),
       isTramitador: computed(() => userRoles().includes('tramitador')),
+      isAdminDaglc: computed(() => userRoles().includes('admin-daglc')),
 
       /** Ações de Tramitação (Atribuir, Iniciar, Concluir): Exige 'almoxarifado' E 'tramitador' */
-      canTramitarManutencao: computed(() =>
-        (userRoles().includes('almoxarifado') && userRoles().includes('tramitador'))),
+      canTramitarManutencao: computed(() => (
+        userRoles().includes('almoxarifado') &&
+        userRoles().includes('tramitador') ||
+        userRoles().includes('admin-daglc')
+      )),
       /** Visualização da Fila Geral: Exige pertencer à equipe de almoxarifado ou tramitação */
       canAcessarFilaManutencao: computed(() =>
-        userRoles().includes('almoxarifado') || userRoles().includes('tramitador')
+        userRoles().includes('almoxarifado') ||
+        userRoles().includes('tramitador') ||
+        userRoles().includes('admin-daglc')
       ),
 
       /** Visualização do menu e consulta de Inventário: admin, almoxarifado, tramitador ou manutencao */
@@ -72,10 +78,14 @@ export const AuthStore = signalStore(
         userRoles().includes('admin') ||
         userRoles().includes('almoxarifado') ||
         userRoles().includes('tramitador') ||
-        userRoles().includes('manutencao')
+        userRoles().includes('manutencao') ||
+        userRoles().includes('admin-daglc')
       ),
       /** Gestão completa do Inventário (Tipos, Características, CRUD e Fotos): somente admin */
-      canGerenciarInventario: computed(() => userRoles().includes('admin'))
+      canGerenciarInventario: computed(() =>
+        userRoles().includes('admin') ||
+        userRoles().includes('admin-daglc')
+      )
 
     };
   }),

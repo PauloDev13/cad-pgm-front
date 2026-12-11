@@ -52,5 +52,14 @@ export type TUsuarioUpdatePut = TUsuarioUpdate & {
 }
 
 export const roles: IRoles = {
-  roles: ['admin', 'rh', 'gabinete', 'almoxarifado', 'manutencao', 'tramitador', 'guest']
+  roles: [
+    'admin',
+    'admin-daglc',
+    'rh',
+    'gabinete',
+    'almoxarifado',
+    'manutencao',
+    'tramitador',
+    'guest'
+  ]
 };

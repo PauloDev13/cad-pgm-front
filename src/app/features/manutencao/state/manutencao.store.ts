@@ -71,16 +71,10 @@ type ManutencaoState = {
   categoriasAtivasDropdown: CategoriaDemandaResponseDTO[];
   subcategoriasAtivasDropdown: SubcategoriaResponseDTO[];
 
-  // catalogoSubCategoriaSelecionadaId: number | null; // Categoria selecionada na Guia 2
-
   // Listagens paginadas das tabelas do Catálogo
   categoriasPaginadas: CategoriaDemandaResponseDTO[];
   subcategoriasPaginadas: SubcategoriaResponseDTO[];
   tiposServicoPaginados: TipoServicoResponseDTO[];
-
-  // tiposPorSubCategoriaPaginados: TipoServicoResponseDTO[];
-  // catalogoCategoriaSelecionadaId: number | null;    // Filtro da Aba 1 (Subcategorias)
-  // catalogoSubcategoriaSelecionadaId: number | null; // Filtro da Aba 2 (Tipos de Serviço)
 
   subcategoriasAtivas: SubcategoriaResponseDTO[];
 
@@ -119,16 +113,10 @@ const initialState: ManutencaoState = {
 
   categoriasAtivasDropdown: [],
   subcategoriasAtivasDropdown: [],
-  // catalogoSubCategoriaSelecionadaId: null,
   categoriasPaginadas: [],
   subcategoriasPaginadas: [],
   tiposServicoPaginados: [],
-
   subcategoriasAtivas: [],
-  // tiposPorSubCategoriaPaginados: [],
-  // catalogoCategoriaSelecionadaId: null,
-  // catalogoSubcategoriaSelecionadaId: null,
-
   reloadTrigger: 0
 };
 
@@ -840,7 +828,7 @@ export const ManutencaoStore = signalStore(
     //            ALTERAÇÃO DE STATUS
     // ==========================================
 
-    // [NOVO MÉTODO NA STORE DENTRO DO 2º BLOCO withMethods]
+    // [NOVO MÉTHOD NA STORE DENTRO DO 2º BLOCO withMethods]
     alterarStatusCategoria: rxMethod<{
       id: number;
       ativo: boolean;

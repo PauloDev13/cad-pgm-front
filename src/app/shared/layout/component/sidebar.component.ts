@@ -381,17 +381,19 @@ export class SidebarComponent {
     manutencao: false,
     relatorios: false
   });
-  /** Submenu 'Fila Geral': Apenas Almoxarifado + Tramitador */
-  readonly canAcessarFilaGeral = computed(() =>
-    this.isAlmoxarifadoTramitador()
-  );
   protected readonly authStore = inject(AuthStore);
   // Retorna verdadeiro se o usuário logado é admin
   canManager = this.authStore.canManager;
   // ==========================================
   /** Operador do Almoxarifado: exige ambas as roles 'almoxarifado' E 'tramitador' */
-  readonly isAlmoxarifadoTramitador = computed(() =>
-    this.authStore.isAlmoxarifado() && this.authStore.isTramitador()
+  readonly isAlmoxarifadoTramitador = computed(() => (
+      this.authStore.isAlmoxarifado() &&
+      this.authStore.isTramitador()) ||
+    this.authStore.isAdminDaglc()
+  );
+  /** Submenu 'Fila Geral': Apenas Almoxarifado + Tramitador */
+  readonly canAcessarFilaGeral = computed(() =>
+    this.isAlmoxarifadoTramitador()
   );
   /** Solicitante: Não é 'admin', não é 'almoxarifado' e possui a role 'manutencao' */
   readonly isSolicitanteManutencao = computed(() =>
