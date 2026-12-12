@@ -88,7 +88,7 @@ export class MainLayoutComponent {
       const total = this.servidorStore.totalPendentes();
 
       // Retorna verdadeiro se o usuário logado é "admin"
-      const isAdmin = this.authStore.canManager();
+      const isAdmin = this.authStore.isAdmin();
 
       // CLÁUSULA DE GUARDA: Se o usuário não é ADMIN, aborta.
       if (!isAdmin) return;

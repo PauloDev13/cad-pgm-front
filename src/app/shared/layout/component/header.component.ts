@@ -41,9 +41,9 @@ import { ServidorService } from '../../../features/servidor/services/servidor.se
         <span routerLink="/" class="text-sm sm:text-[18px] sm:text-base text-gray-50 cursor-pointer truncate min-w-0">
           PREFEITURA MUNICIPAL DO NATAL - Procuradoria Geral do Município - MÓDULO
           {{
-            authStore.canManager()
+            authStore.isAdmin()
               ? ' ADMINISTRADOR'
-              : authStore.canContab()
+              : authStore.isContab()
                 ? ' CONTABILIDADE'
                 : authStore.isAlmoxarifado()
                   ? 'ALMOXARIFADO'
@@ -53,7 +53,7 @@ import { ServidorService } from '../../../features/servidor/services/servidor.se
       </div>
 
       <div class="flex items-center justify-end gap-1 sm:gap-2 shrink-0 ml-auto">
-        @if (canManager()) {
+        @if (authStore.isAdmin()) {
           <button
             (click)="navegarParaPendentes()"
             class="group !w-10 !h-10 sm:!w-12 sm:!h-12 flex justify-center items-center !text-gray-50 shrink-0"
@@ -112,7 +112,7 @@ import { ServidorService } from '../../../features/servidor/services/servidor.se
             <span>Meu Perfil</span>
           </button>
 
-          @if (!authStore.canContab()) {
+          @if (!authStore.isContab()) {
             <button
               mat-menu-item
               [matMenuTriggerFor]="subMenuFeriados"
@@ -161,9 +161,6 @@ export class HeaderComponent {
 
   // Retorna o usuário logado
   loggedUserName = computed(() => this.authStore.currentUser()?.sub || '');
-
-  // Retorna verdadeiro se o usuário logado é admin
-  canManager = this.authStore.canManager;
 
   // Flag para impedir loops caso o fallback também falhe
   private hasFallbackFailed = false;

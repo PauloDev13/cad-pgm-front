@@ -90,10 +90,8 @@ export const roleGuard: CanActivateFn = (route) => {
 
   const userRoles = user.roles ?? [];
 
-  const hasPermission = expectedRoles.length === 0 || expectedRoles.some((r) => userRoles.includes(r));
-
   // Verifica se dentro do array de permissões do usuário existe a permissão exigida
-  // const hasPermission = user.roles?.some((p) => p === expectedRole);
+  const hasPermission = expectedRoles.length === 0 || expectedRoles.some((r) => userRoles.includes(r));
 
   if (hasPermission) {
     return true; // Pode entrar!
@@ -109,7 +107,7 @@ export const gestaoManutencaoGuard: CanActivateFn = () => {
   const router = inject(Router);
   const notificationService = inject(NotificationService);
 
-  if (authStore.canManager() || authStore.canTramitarManutencao()) {
+  if (authStore.isAdmin() || authStore.canTramitarManutencao()) {
     return true;
   }
 

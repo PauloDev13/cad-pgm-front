@@ -16,7 +16,7 @@ export const MANUTENCAO_ROUTES: Routes = [
     path: 'fila',
     title: 'Fila Geral de Manutenção | PGM Natal',
     canActivate: [roleGuard],
-    data: { roles: ['admin', 'almoxarifado', 'tramitador'] }, // Ou perfil de almoxarifado/manutenção
+    data: { roles: ['admin', 'admin-daglc', 'tramitador', 'almoxarifado'] }, // Ou perfil de almoxarifado/manutenção
     loadComponent: () => import('./pages/chamados-fila/chamados-fila.page')
   },
   {
@@ -28,13 +28,14 @@ export const MANUTENCAO_ROUTES: Routes = [
     path: 'catalogo',
     title: 'Catálogo de Serviços | Manutenção PGM Natal',
     canActivate: [roleGuard],
-    data: { role: 'admin' },
+    data: { roles: ['admin', 'admin-daglc'] },
     loadComponent: () => import('./pages/manutencao-catalogo/manutencao-catalogo.page')
   },
   {
     path: 'salas',
     title: 'Cadastro de Salas | Manutenção PGM Natal',
     canActivate: [roleGuard],
+    data: { roles: ['admin', 'admin-daglc'] },
     loadComponent: () => import('./pages/manutencao-salas/manutencao-salas.page')
   }
 ];

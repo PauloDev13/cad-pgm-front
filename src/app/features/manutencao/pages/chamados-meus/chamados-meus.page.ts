@@ -34,17 +34,17 @@ import { AuthStore } from '../../../../core/auth/store/auth.store';
           </p>
         </div>
 
-        @if (authStore.isManutencao() || authStore.canManager()) {
-          <button
-            mat-flat-button
-            class="!rounded-3xl !bg-blue-600 !text-white w-full sm:w-auto hover:!scale-105
+        <!--        @if (canPodeAbrirChamado()) {-->
+        <button
+          mat-flat-button
+          class="!rounded-3xl !bg-blue-600 !text-white w-full sm:w-auto hover:!scale-105
                 transition-transform flex items-center justify-center !h-10"
-            (click)="abrirNovoChamado()"
-          >
-            <mat-icon class="!mr-1">add</mat-icon>
-            Novo Chamado
-          </button>
-        }
+          (click)="abrirNovoChamado()"
+        >
+          <mat-icon class="!mr-1">add</mat-icon>
+          Novo Chamado
+        </button>
+        <!--        }-->
       </div>
 
       <app-chamado-table

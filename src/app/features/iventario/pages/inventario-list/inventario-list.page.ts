@@ -42,7 +42,7 @@ import {
           </p>
         </div>
 
-        @if (authStore.canGerenciarInventario()) {
+        @if (authStore.canAcessarInventario()) {
           <button
             mat-flat-button
             type="button"

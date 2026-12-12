@@ -337,7 +337,7 @@ export interface ServidorFormDialogData {
                       [options]="servidoresStore.lotacoes()" />
 
                     <!-- Se for usuário logado for ADMIN -->
-                    @if (canManager) {
+                    @if (authStore.isAdmin()) {
                       <!-- Exibe os select Atividade e Status e libera para edição-->
                       <app-custom-select
                         class="md:col-span-2"
@@ -398,7 +398,7 @@ export interface ServidorFormDialogData {
             </mat-dialog-content>
           </mat-tab>
 
-          @if (canManager) {
+          @if (authStore.isAdmin()) {
             <mat-tab label="Vínculos e Permissões" [disabled]="!currentServidorId()">
               <ng-template matTabContent>
                 <div class="w-full h-full min-h-0 overflow-hidden p-2">
@@ -614,7 +614,7 @@ export class ServidorFormComponent implements OnInit {
   protected isEdit = !!this.payload && !this.isReactivate;
 
   // Retorna verdadeiro se o usuário logado é admin
-  protected canManager = this.authStore.canManager();
+  // protected canManager = this.authStore.canManager();
 
   // =================== SIGNALS ====================
 
@@ -692,7 +692,7 @@ export class ServidorFormComponent implements OnInit {
     const abas: TabId[] = ['DADOS_PESSOAIS'];
 
     // Se o usuário logado é 'ADMIN', insere no array a aba 'VINCULOS_PERMISSOES'
-    if (this.canManager) {
+    if (this.authStore.isAdmin()) {
       abas.push('VINCULOS_PERMISSOES');
     }
 

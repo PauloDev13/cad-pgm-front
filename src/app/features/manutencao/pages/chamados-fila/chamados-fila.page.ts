@@ -8,7 +8,6 @@ import { ChamadoFilterComponent } from '../../components/chamado-filter/chamado-
 import { ChamadoTableComponent } from '../../components/chamado-table/chamado-table.component';
 import { ManutencaoStore } from '../../state/manutencao.store';
 import { ChamadoDetalheDialogComponent } from '../../components/chamado-detalhe/chamado-detalhe-dialog.component';
-import { ChamadoFormComponent } from '../../components/chamado-form/chamado-form.component';
 
 @Component({
   selector: 'app-chamados-fila',
@@ -37,15 +36,15 @@ import { ChamadoFormComponent } from '../../components/chamado-form/chamado-form
           <p class="text-sm text-gray-500 mt-1">Gestão operacional de chamados prediais da PGM</p>
         </div>
 
-        <button
-          mat-flat-button
-          class="!rounded-3xl !bg-blue-600 !text-white w-full sm:w-auto hover:!scale-105 transition-transform
-                 flex items-center justify-center !h-10"
-          (click)="abrirNovoChamado()"
-        >
-          <mat-icon class="!mr-1">add</mat-icon>
-          Abrir Chamado
-        </button>
+        <!--        <button-->
+        <!--          mat-flat-button-->
+        <!--          class="!rounded-3xl !bg-blue-600 !text-white w-full sm:w-auto hover:!scale-105 transition-transform-->
+        <!--                 flex items-center justify-center !h-10"-->
+        <!--          (click)="abrirNovoChamado()"-->
+        <!--        >-->
+        <!--          <mat-icon class="!mr-1">add</mat-icon>-->
+        <!--          Abrir Chamado-->
+        <!--        </button>-->
       </div>
 
       <!-- Filtros Dinâmicos -->
@@ -86,21 +85,21 @@ export default class ChamadosFilaPage implements OnInit {
     this.store.reloadList();
   }
 
-  abrirNovoChamado() {
-    const dialogRef = this.dialog.open(ChamadoFormComponent, {
-      width: '720px',
-      maxWidth: '95vw',
-      disableClose: true,
-      panelClass: 'custom-dialog',
-      injector: this.injector
-    });
-
-    dialogRef.afterClosed().subscribe((sucesso) => {
-      if (sucesso) {
-        this.store.reloadList();
-      }
-    });
-  }
+  // abrirNovoChamado() {
+  //   const dialogRef = this.dialog.open(ChamadoFormComponent, {
+  //     width: '720px',
+  //     maxWidth: '95vw',
+  //     disableClose: true,
+  //     panelClass: 'custom-dialog',
+  //     injector: this.injector
+  //   });
+  //
+  //   dialogRef.afterClosed().subscribe((sucesso) => {
+  //     if (sucesso) {
+  //       this.store.reloadList();
+  //     }
+  //   });
+  // }
 
   verDetalhes(chamadoId: number) {
     const dialogRef = this.dialog.open(ChamadoDetalheDialogComponent, {

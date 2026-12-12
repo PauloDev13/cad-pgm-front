@@ -68,7 +68,7 @@ import {
           [class.max-h-0]="!openMenus()['gerenciamento']"
           [class.max-h-40]="openMenus()['gerenciamento']"
         >
-          @if (authStore.canManager()) {
+          @if (authStore.isAdmin()) {
             <app-link-sidebar
               toolTip="Gestão de Usuário"
               link="/usuarios"
@@ -87,7 +87,7 @@ import {
         </div>
       </div>
 
-      @if (authStore.canManager()) {
+      @if (authStore.isAdmin()) {
         <!-- MENU CADASTRO-->
         <div class="flex flex-col">
           <app-button-sidebar
@@ -218,10 +218,6 @@ import {
                 label="Fila Geral"
                 icon="engineering"
               />
-            }
-
-            <!-- 3. INDICADORES & 4. CATÁLOGO (Admin ou Almoxarifado + Tramitador) -->
-            @if (canAcessarGestaoManutencao()) {
               <app-link-sidebar
                 toolTip="Painel de Indicadores"
                 link="/manutencao/dashboard"
@@ -229,6 +225,10 @@ import {
                 label="Indicadores"
                 icon="insights"
               />
+            }
+
+            <!-- 3. INDICADORES & 4. CATÁLOGO (Admin) -->
+            @if (canAcessarGestaoManutencao()) {
 
               <app-link-sidebar
                 toolTip="Catálogo de Serviços"
@@ -296,7 +296,7 @@ import {
         </div>
       }
       <!-- MENU RELATÓRIOS-->
-      @if (authStore.canManager()) {
+      @if (canAcessarRelatorios()) {
         <div class="flex flex-col">
           <app-button-sidebar
             label="Relatórios"
@@ -313,14 +313,15 @@ import {
             [class.max-h-0]="!openMenus()['relatorios']"
             [class.max-h-96]="openMenus()['relatorios']"
           >
-            <app-link-sidebar
-              toolTip="Rel. Auditoria"
-              link="/relatorios/auditoria"
-              [onOpen]="isOpen()"
-              label="Auditoria"
-              icon="change_history"
-            />
-
+            @if (authStore.isAdmin()) {
+              <app-link-sidebar
+                toolTip="Rel. Auditoria"
+                link="/relatorios/auditoria"
+                [onOpen]="isOpen()"
+                label="Auditoria"
+                icon="change_history"
+              />
+            }
             @if (authStore.canEdit()) {
               <app-link-sidebar
                 toolTip="Rel. Aniversariantes"
@@ -355,7 +356,7 @@ import {
               />
             }
 
-            @if (authStore.canManager() || authStore.canContab()) {
+            @if (authStore.isContab()) {
               <app-link-sidebar
                 toolTip="Controle de Ponto Eletrônico"
                 link="relatorios/ponto-eletronico"
@@ -382,41 +383,54 @@ export class SidebarComponent {
     relatorios: false
   });
   protected readonly authStore = inject(AuthStore);
-  // Retorna verdadeiro se o usuário logado é admin
-  canManager = this.authStore.canManager;
-  // ==========================================
+
+  // Retorna verdadeiro se o usuário logado é admin geral
+  // canManager = this.authStore.canManager;
+
+  /** Solicitante: Não é 'admin', não é 'almoxarifado' e possui a role 'manutencao' */
+  readonly isSolicitanteManutencao = computed(() =>
+    !this.authStore.isAdmin() &&
+    !this.authStore.isAdminDaglc() &&
+    !this.authStore.isAlmoxarifado() &&
+    this.authStore.isManutencao()
+  );
+
   /** Operador do Almoxarifado: exige ambas as roles 'almoxarifado' E 'tramitador' */
   readonly isAlmoxarifadoTramitador = computed(() => (
       this.authStore.isAlmoxarifado() &&
       this.authStore.isTramitador()) ||
-    this.authStore.isAdminDaglc()
+    (this.authStore.isAdminDaglc() || this.authStore.isAdmin())
   );
   /** Submenu 'Fila Geral': Apenas Almoxarifado + Tramitador */
   readonly canAcessarFilaGeral = computed(() =>
     this.isAlmoxarifadoTramitador()
-  );
-  /** Solicitante: Não é 'admin', não é 'almoxarifado' e possui a role 'manutencao' */
-  readonly isSolicitanteManutencao = computed(() =>
-    !this.authStore.canManager() &&
-    !this.authStore.isAlmoxarifado() &&
-    this.authStore.isManutencao()
   );
 
   // ==========================================
   // REGRAS RBAC PARA O MÓDULO DE MANUTENÇÃO
   /** Visualização do Menu Principal 'Manutenção' */
   readonly canAcessarMenuManutencao = computed(() =>
-    this.authStore.canManager() ||
+    this.authStore.isAdmin() ||
     this.isAlmoxarifadoTramitador() ||
     this.isSolicitanteManutencao()
   );
-  /** Submenu 'Meus Chamados': Admin OU Solicitante */
+  /** Submenu 'Meus Chamados': Admins OU Solicitante */
   readonly canAcessarMeusChamados = computed(() =>
-    this.authStore.canManager() || this.isSolicitanteManutencao()
+    this.authStore.isAdmin() ||
+    this.authStore.isAdminDaglc() ||
+    this.isSolicitanteManutencao()
   );
   /** Submenus 'Indicadores' e 'Catálogo': Admin OU Almoxarifado + Tramitador */
   readonly canAcessarGestaoManutencao = computed(() =>
-    this.authStore.canManager() || this.isAlmoxarifadoTramitador()
+    this.authStore.isAdmin() || this.authStore.isAdminDaglc()
+  );
+
+  readonly canAcessarRelatorios = computed(() =>
+    this.authStore.isAdmin() ||
+    this.authStore.isAdminDaglc() ||
+    this.authStore.canEdit() ||
+    this.authStore.isContab() ||
+    this.isAlmoxarifadoTramitador()
   );
   private readonly injector = inject(Injector);
   private readonly router = inject(Router);
