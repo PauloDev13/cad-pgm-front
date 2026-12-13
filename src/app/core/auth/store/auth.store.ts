@@ -52,7 +52,9 @@ export const AuthStore = signalStore(
       // Lógicas de negócio centralizadas para identificar perfis de usuários
       canEdit: computed(() => userRoles().includes('admin') || userRoles().includes('rh')),
       isAdmin: computed(() => userRoles().includes('admin')),
-      isContab: computed(() => userRoles().includes('guest')),
+      isContab: computed(() => userRoles().includes('contab')),
+      isGuest: computed(() => userRoles().includes('guest')),
+      isGabinete: computed(() => userRoles().includes('gabinete')),
 
       // NOVAS REGRAS RBAC PARA MANUTENÇÃO
       isManutencao: computed(() => userRoles().includes('manutencao')),
@@ -73,10 +75,10 @@ export const AuthStore = signalStore(
 
       /** Visualização do menu e consulta de Inventário: admin, almoxarifado, tramitador ou manutencao */
       canAcessarInventario: computed(() =>
-        userRoles().includes('admin-daglc') ||
-        userRoles().includes('almoxarifado') ||
-        userRoles().includes('tramitador') ||
-        userRoles().includes('manutencao')
+          userRoles().includes('admin-daglc') ||
+          userRoles().includes('almoxarifado') ||
+          userRoles().includes('tramitador')
+        // userRoles().includes('manutencao')
       ),
       /** Gestão completa do Inventário (Tipos, Características, CRUD e Fotos): somente admin */
       canGerenciarInventario: computed(() =>

@@ -55,11 +55,12 @@ export const roles: IRoles = {
   roles: [
     'admin',
     'admin-daglc',
-    'rh',
-    'gabinete',
     'almoxarifado',
+    'contab',
+    'gabinete',
+    'guest',
     'manutencao',
-    'tramitador',
-    'guest'
+    'rh',
+    'tramitador'
   ]
 };
