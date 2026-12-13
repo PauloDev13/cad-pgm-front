@@ -356,7 +356,7 @@ import {
               />
             }
 
-            @if (authStore.isContab()) {
+            @if (authStore.isContab() || authStore.isAdmin()) {
               <app-link-sidebar
                 toolTip="Controle de Ponto Eletrônico"
                 link="relatorios/ponto-eletronico"

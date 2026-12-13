@@ -75,6 +75,7 @@ export const AuthStore = signalStore(
 
       /** Visualização do menu e consulta de Inventário: admin, almoxarifado, tramitador ou manutencao */
       canAcessarInventario: computed(() =>
+          userRoles().includes('admin') ||
           userRoles().includes('admin-daglc') ||
           userRoles().includes('almoxarifado') ||
           userRoles().includes('tramitador')
