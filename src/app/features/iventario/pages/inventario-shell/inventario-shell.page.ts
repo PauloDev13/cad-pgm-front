@@ -57,7 +57,7 @@ import { MatIconModule } from '@angular/material/icon';
     </div>
   `
 })
-export class InventarioShellPage {
+export default class InventarioShellPage {
   readonly authStore = inject(AuthStore);
 
   readonly tabs = computed(() => {

@@ -167,20 +167,17 @@ import { TipoMovelFormDialogComponent } from '../../component/tipo-movel-form-di
     </div>
   `
 })
-export class TipoMovelListPage implements OnInit {
+export default class TipoMovelListPage implements OnInit {
+  // signals
+  readonly termoInput = signal('');
+  readonly displayedColumns = ['id', 'nome', 'descricao', 'ativo', 'acoes'];
   // Injeção de dependências
   protected readonly store = inject(InventarioStore);
   private readonly dialog = inject(MatDialog);
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
-
-  // signals
-  readonly termoInput = signal('');
-
   // RxJs
   private readonly termoSubject$ = new Subject<string>();
-
-  readonly displayedColumns = ['id', 'nome', 'descricao', 'ativo', 'acoes'];
 
   constructor() {
     effect(() => {

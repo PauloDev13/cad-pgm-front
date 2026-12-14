@@ -166,14 +166,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     </div>
   `
 })
-export class CaracteristicaListPage implements OnInit {
+export default class CaracteristicaListPage implements OnInit {
+  readonly displayedColumns = ['id', 'tipoMovelNome', 'descricao', 'ativo', 'acoes'];
   // Injeção de dependências
   protected readonly store = inject(InventarioStore);
   private readonly dialog = inject(MatDialog);
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
-
-  readonly displayedColumns = ['id', 'tipoMovelNome', 'descricao', 'ativo', 'acoes'];
 
   constructor() {
     effect(() => {

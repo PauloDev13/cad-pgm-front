@@ -7,14 +7,14 @@ export const INVENTARIO_ROUTES: Routes = [
     canActivate: [roleGuard],
     data: { roles: ['admin', 'admin-daglc', 'almoxarifado', 'tramitador'] },
     loadComponent: () =>
-      import('./pages/inventario-shell/inventario-shell.page').then((m) => m.InventarioShellPage),
+      import('./pages/inventario-shell/inventario-shell.page'),
     children: [
       { path: '', redirectTo: 'itens', pathMatch: 'full' },
       {
         path: 'itens',
         title: 'Itens Patrimoniais | Inventário PGM Natal',
         loadComponent: () =>
-          import('./pages/inventario-list/inventario-list.page').then((m) => m.InventarioListPage)
+          import('./pages/inventario-list/inventario-list.page')
       },
       {
         path: 'tipos-movel',
@@ -22,7 +22,7 @@ export const INVENTARIO_ROUTES: Routes = [
         canActivate: [roleGuard],
         data: { roles: ['admin', 'admin-daglc'] },
         loadComponent: () =>
-          import('./pages/tipo-movel-list/tipo-movel-list.page').then((m) => m.TipoMovelListPage)
+          import('./pages/tipo-movel-list/tipo-movel-list.page')
       },
       {
         path: 'caracteristicas',
@@ -30,9 +30,7 @@ export const INVENTARIO_ROUTES: Routes = [
         canActivate: [roleGuard],
         data: { roles: ['admin', 'admin-daglc'] },
         loadComponent: () =>
-          import('./pages/caracteristica-list/caracteristica-list.page').then(
-            (m) => m.CaracteristicaListPage
-          )
+          import('./pages/caracteristica-list/caracteristica-list.page')
       }
     ]
   }

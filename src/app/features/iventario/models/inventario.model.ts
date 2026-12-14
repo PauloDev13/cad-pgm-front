@@ -1,14 +1,6 @@
 import { AndarCodigo } from '../../manutencao/models/manutencao-enums.model';
 import { EstadoConservacao } from './inventario-enums.model';
 
-export interface StandardError {
-  timestamp: string;
-  status: number;
-  error: string;
-  message: string;
-  path: string;
-}
-
 export interface InventarioRequest {
   numeroTombo: string;
   tipoMovelId: number;

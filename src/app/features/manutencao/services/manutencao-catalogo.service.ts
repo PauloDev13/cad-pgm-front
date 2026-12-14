@@ -54,10 +54,6 @@ export class ManutencaoCatalogoService {
       params = params.set('categoriaId', filtro.categoriaId.toString());
     }
 
-    // if (filtro.ativo !== undefined && filtro.ativo !== null) {
-    //   params = params.set('ativo', filtro.ativo.toString());
-    // }
-
     return this.http.get<SpringPage<SubcategoriaResponseDTO>>(
       `${this.baseUrl}/subcategorias/paginadas`, { params }
     ).pipe(

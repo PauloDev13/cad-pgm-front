@@ -259,7 +259,7 @@ export class ChamadoDetalheDialogComponent implements OnInit {
   }
 
   /**
-   * Método Privado que Verifica se o usuário logado é o mesmo que abriu o chamado
+   * Méthod Privado que Verifica se o usuário logado é o mesmo que abriu o chamado
    * @param chamado
    * @private
    */

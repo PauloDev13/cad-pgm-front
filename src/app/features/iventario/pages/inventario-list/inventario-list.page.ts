@@ -76,7 +76,7 @@ import {
     </div>
   `
 })
-export class InventarioListPage implements OnInit {
+export default class InventarioListPage implements OnInit {
   // Injeção de dependências
   protected readonly store = inject(InventarioStore);
   protected readonly authStore = inject(AuthStore);
