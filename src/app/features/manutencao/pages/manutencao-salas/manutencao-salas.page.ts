@@ -7,10 +7,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { CustomDeleteService } from '../../../../shared/service/custom-delete.service';
 import { PageEvent } from '@angular/material/paginator';
 import { SalaResponseDTO, SalaSortField } from '../../models/manutencao-sala.model';
-import { SortDirection } from '@angular/material/sort';
 import { SalaFormDialogComponent } from '../../components/sala-form-dialog/sala-form-dialog.component';
 import { SalaTableComponent } from '../../components/sala-table/sala-table.component';
 import { SalaFilterComponent } from '../../components/sala-filter/sala-filter.component';
+import { SortDirection } from '@angular/material/sort';
 
 @Component({
   selector: 'app-manutencao-salas',

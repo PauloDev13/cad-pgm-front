@@ -1,7 +1,7 @@
 import { computed, inject } from '@angular/core';
 import { AndarResponseDTO, SalaResponseDTO } from '../models/manutencao-catalogo.model';
 import { AndarCodigo } from '../models/manutencao-enums.model';
-import { SalaFiltroParams, SalaRequestDTO, SalaSortField, SortDirection } from '../models/manutencao-sala.model';
+import { SalaFiltroParams, SalaRequestDTO, SalaSortField } from '../models/manutencao-sala.model';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { ManutencaoSalaService } from '../services/manutencao-sala.service';
 import { ErrorHandlerService } from '../../../shared/service/error-handler.service';
@@ -11,6 +11,7 @@ import { EMPTY, pipe, switchMap, tap } from 'rxjs';
 import { tapResponse } from '@ngrx/operators';
 import { NotificationService } from '../../../shared/service/NotificationSnackbar.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { SortDirection } from '@angular/material/sort';
 
 type ManutencaoSalaState = {
   isLoading: boolean;
