@@ -155,7 +155,12 @@ import { ChamadoDetalheResponseDTO } from '../../models/manutencao-chamado.model
             class="!rounded-3xl !bg-blue-600 !text-white"
             (click)="abrirAcao('ATRIBUIR')"
           >
-            Atribuir Responsável
+            {{
+              chamado.estado === EstadoChamado.ATRIBUIDO ||
+              chamado.estado === EstadoChamado.EM_ATENDIMENTO
+                ? 'Reatribuir Responsável'
+                : 'Atribuir Chamado'
+            }}
           </button>
         }
 
@@ -274,4 +279,6 @@ export class ChamadoDetalheDialogComponent implements OnInit {
 
     return this.authStore.userNameLogged() === chamado.solicitanteNome;
   }
+
+  protected readonly EstadoChamado = EstadoChamado;
 }
