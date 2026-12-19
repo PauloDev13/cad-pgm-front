@@ -19,6 +19,7 @@ type AuthState = {
   token: string | null;
   rememberedUsername: string;
   resetTokenStatus: 'idle' | 'validating' | 'valid' | 'invalid';
+  sessionOrigin: 'login' | 'restore' | null; // Diferencia login explícito de restauração via F5
 }
 
 const initialState: AuthState = {
@@ -27,7 +28,8 @@ const initialState: AuthState = {
   currentUser: null,
   rememberedUsername: '',
   token: null,
-  resetTokenStatus: 'idle'
+  resetTokenStatus: 'idle',
+  sessionOrigin: null
 };
 
 export const AuthStore = signalStore(
@@ -110,7 +112,8 @@ export const AuthStore = signalStore(
 
               patchState(store, {
                 token: response.token,
-                currentUser: decodedToken
+                currentUser: decodedToken,
+                sessionOrigin: 'login'
               });
 
               if (isPlatformBrowser(platformId)) {
@@ -132,6 +135,11 @@ export const AuthStore = signalStore(
         ))
       )
     ),
+
+    // Limpa a flag 'sessionOrigin' após processar a notificação de boas-vindas
+    clearSessionOrigin() {
+      patchState(store, { sessionOrigin: null });
+    },
 
     // Força a redefinição de uma nova senha
     forcePasswordChange: rxMethod<string>(
@@ -317,7 +325,8 @@ export const AuthStore = signalStore(
               const decoded = jwtDecode<IDecodedToken>(token);
               patchState(store, {
                 token: token,
-                currentUser: decoded
+                currentUser: decoded,
+                sessionOrigin: 'restore' // Marca como restauração (F5) para reidratar badge sem repetir toast
               });
             }
           } catch (err) {

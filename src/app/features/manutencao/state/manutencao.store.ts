@@ -46,6 +46,7 @@ type ManutencaoState = {
   filtroTipoServicoId: number | null;
   filtroAndar: AndarCodigo | null;
   filtroSalaId: number | null;
+  filtroResponsavelId: number | null;
   currentPage: number;
   pageSize: number;
 
@@ -93,6 +94,7 @@ const initialState: ManutencaoState = {
   filtroTipoServicoId: null,
   filtroAndar: null,
   filtroSalaId: null,
+  filtroResponsavelId: null,
   currentPage: 0,
   pageSize: 10,
 
@@ -133,7 +135,8 @@ export const ManutencaoStore = signalStore(
         categoriaId: store.filtroCategoriaId() ?? undefined,
         tipoServicoId: store.filtroTipoServicoId() ?? undefined,
         andar: store.filtroAndar() ?? undefined,
-        salaId: store.filtroSalaId() ?? undefined
+        salaId: store.filtroSalaId() ?? undefined,
+        responsavelId: store.filtroResponsavelId() ?? undefined
       };
     })
   })),
@@ -164,6 +167,7 @@ export const ManutencaoStore = signalStore(
         filtroTipoServicoId: null,
         filtroAndar: null,
         filtroSalaId: null,
+        filtroResponsavelId: null,
         currentPage: 0
       });
     },

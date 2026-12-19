@@ -84,6 +84,7 @@
     /* Garante que o fundo seja transparente */
     background-color: transparent !important;
     box-shadow: none !important;
+    white-space: pre-line !important;
   }
 
   /* Remove o padding e o fundo da superfície interna do MDC */

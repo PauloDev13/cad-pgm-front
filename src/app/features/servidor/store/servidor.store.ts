@@ -6,7 +6,7 @@ import {
   TServidorDelete
 } from '../models/servidor.model';
 import { patchState, signalStore, withComputed, withHooks, withMethods, withState } from '@ngrx/signals';
-import { computed, DestroyRef, effect, inject, NgZone } from '@angular/core';
+import { computed, DestroyRef, effect, inject } from '@angular/core';
 import { ServidorService } from '../services/servidor.service';
 import { NotificationService } from '../../../shared/service/NotificationSnackbar.service';
 import { ErrorHandlerService } from '../../../shared/service/error-handler.service';
@@ -16,9 +16,10 @@ import { debounceTime, distinctUntilChanged, pipe, switchMap, tap } from 'rxjs';
 import { tapResponse } from '@ngrx/operators';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { environment } from '../../../../environments/environment';
-import { fetchEventSource } from '@microsoft/fetch-event-source';
+// import { environment } from '../../../../environments/environment';
 import { AuthStore } from '../../../core/auth/store/auth.store';
+import { NotificationStreamService } from '../../notificacao/services/notification-stream.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 
 type ServidorState = {
@@ -435,8 +436,9 @@ export const ServidoresStore = signalStore(
     onInit(store) {
       // Injeções necessárias para lidar com eventos externos e limpeza
       const destroyRef = inject(DestroyRef);
-      const zone = inject(NgZone);
+      // const zone = inject(NgZone);
       const authStore = inject(AuthStore);
+      const notificationStream = inject(NotificationStreamService);
 
       // Cargas iniciais
       store.loadServidores(store.queryParams);
@@ -449,97 +451,118 @@ export const ServidoresStore = signalStore(
       ============================================== */
 
       // URL que dispara as notificações
-      const sseUrl = `${environment.apiUrl}/api/notifications/stream`;
+      // const sseUrl = `${environment.apiUrl}/api/notifications/stream`;
 
       // Abre a "rádio" (SSE) usando o TOKEN e o USUÁRIO vigentes NAQUELE MOMENTO.
       // Lê-los aqui (e não no onInit) garante que, após um novo login, ou quando o
       // token for rotacionado, a conexão seja (re)aberta com uma sessão válida.
-      const connectSSE = () => {
-        const currentToken = localStorage.getItem('jwt-token');
-        const currentLoggedUser = authStore.currentUser()?.sub;
+      // const connectSSE = () => {
+      //   const currentToken = localStorage.getItem('jwt-token');
+      //   const currentLoggedUser = authStore.currentUser()?.sub;
 
-        // Só conecta se existir uma sessão válida
-        if (!currentToken || !currentLoggedUser) return null;
+      // Só conecta se existir uma sessão válida
+      // if (!currentToken || !currentLoggedUser) return null;
+      //
+      // const ctrl = new AbortController();
 
-        const ctrl = new AbortController();
+      // Consome eventos do canal SSE único (sem abrir conexão duplicada)
+      // Aceita 'pendentes-update' e 'pendentesUpdate' para compatibilidade com a divergência local do backend
+      notificationStream.events$
+        .pipe(takeUntilDestroyed(destroyRef))
+        .subscribe((event) => {
+          if (event.event === 'pendentes-update') {
+            store.loadTotalPendentes();
+          }
 
-        // Conectando na "rádio" do backend COM segurança (Headers)
-        fetchEventSource(sseUrl, {
-          method: 'GET',
-          headers: {
-            'Authorization': `Bearer ${currentToken}`,
-            'Accept': 'text/event-stream'
-          },
-          signal: ctrl.signal,
+          if (event.event === 'servidores-changed') {
+            const loggedUser = event.data;
+            store.loadTotalPendentes();
 
-          // Quando receber uma mensagem do backend
-          onmessage(event) {
-            // Se o evento disparado pelo backend é do tipo 'pendentes-update'
-            if (event.event === 'pendentes-update') {
-              zone.run(() => {
-                // Dispara a mini-requisição para atualizar o total e refletir na tela!
-                store.loadTotalPendentes();
-              });
+            const me = authStore.currentUser()?.sub;
+            if (me !== null && me !== undefined && me !== loggedUser) {
+              store.notifyServidoresChanged();
             }
-
-            // Se o evento disparado pelo backend é do tipo 'servidores-changed'
-            if (event.event === 'servidores-changed') {
-              // Atribui a loggedUser o usuário logado que o backend enviou junto do evento
-              const loggedUser = event.data;
-
-              // O backend emite 'pendentes-update' ao ENTRAR no Status "Pendente",
-              // mas NÃO ao SAIR. Este evento cobre o caminho inverso: recalcula o
-              // total em TODAS as instâncias sempre que qualquer registro muda.
-              zone.run(() => store.loadTotalPendentes());
-
-              // Lê o usuário ATUAL de forma fresca (pode ter ocorrido um re-login)
-              const me = authStore.currentUser()?.sub;
-
-              // Recarrega as listas automaticamente em TODAS as instâncias,
-              // MENOS na que disparou a alteração (ela já recarrega pela
-              // própria resposta do save local). O debounce agrupa rajadas.
-              if (me !== null && me !== undefined && me !== loggedUser) {
-                zone.run(() => store.notifyServidoresChanged());
-              }
-            }
-          },
-
-          // Tratamento de erros e reconexão automática
-          onerror(err) {
-            console.warn('Conexão SSE oscilou. O navegador tentará reconectar...', err);
-            return 5000;
           }
         });
 
-        return ctrl;
-      };
+      // Conectando na "rádio" do backend COM segurança (Headers)
+      // fetchEventSource(sseUrl, {
+      // method: 'GET',
+      // headers: {
+      //   'Authorization': `Bearer ${currentToken}`,
+      //   'Accept': 'text/event-stream'
+      // },
+      // signal: ctrl.signal,
+
+
+      // Quando receber uma mensagem do backend
+      // onmessage(event) {
+      // Se o evento disparado pelo backend é do tipo 'pendentes-update'
+      // if (event.event === 'pendentes-update') {
+      //   zone.run(() => {
+      // Dispara a mini-requisição para atualizar o total e refletir na tela!
+      //     store.loadTotalPendentes();
+      //   });
+      // }
+
+      // Se o evento disparado pelo backend é do tipo 'servidores-changed'
+      // if (event.event === 'servidores-changed') {
+      // Atribui a loggedUser o usuário logado que o backend enviou junto do evento
+      // const loggedUser = event.data;
+
+      // O backend emite 'pendentes-update' ao ENTRAR no Status "Pendente",
+      // mas NÃO ao SAIR. Este evento cobre o caminho inverso: recalcula o
+      // total em TODAS as instâncias sempre que qualquer registro muda.
+      // zone.run(() => store.loadTotalPendentes());
+
+      // Lê o usuário ATUAL de forma fresca (pode ter ocorrido um re-login)
+      // const me = authStore.currentUser()?.sub;
+
+      // Recarrega as listas automaticamente em TODAS as instâncias,
+      // MENOS na que disparou a alteração (ela já recarrega pela
+      // própria resposta do save local). O debounce agrupa rajadas.
+      //     if (me !== null && me !== undefined && me !== loggedUser) {
+      //       zone.run(() => store.notifyServidoresChanged());
+      //     }
+      //   }
+      // },
+
+      // Tratamento de erros e reconexão automática
+      //   onerror(err) {
+      //     console.warn('Conexão SSE oscilou. O navegador tentará reconectar...', err);
+      //     return 5000;
+      //   }
+      // });
+
+      //   return ctrl;
+      // };
 
       // Controla a conexão ativa (para encerrar e (re)abrir quando preciso)
-      let ctrl: AbortController | null = null;
+      // let ctrl: AbortController | null = null;
 
       // Mantém a "rádio" viva conforme a sessão muda:
       // - Token presente  => (re)abre a conexão com a sessão vigente
       // - Logout / token null => encerra a conexão
       // - Re-login / token rotacionado => derruba a antiga e abre uma nova
-      effect(() => {
-        const currentToken = authStore.token();
+      // effect(() => {
+      // const currentToken = authStore.token();
 
-        // Fecha qualquer conexão anterior ao mudar o estado de autenticação
-        if (ctrl) {
-          ctrl.abort();
-          ctrl = null;
-        }
+      // Fecha qualquer conexão anterior ao mudar o estado de autenticação
+      // if (ctrl) {
+      //   ctrl.abort();
+      //   ctrl = null;
+      // }
 
-        // Se tem sessão, abre (ou reabre) a "rádio"
-        if (currentToken) {
-          ctrl = connectSSE();
-        }
-      });
+      // Se tem sessão, abre (ou reabre) a "rádio"
+      // if (currentToken) {
+      //   ctrl = connectSSE();
+      // }
+      // });
 
       // Prevenção de Memory Leak: Desliga o "rádio" e aborta o fetch
-      destroyRef.onDestroy(() => {
-        ctrl?.abort();
-      });
+      // destroyRef.onDestroy(() => {
+      //   ctrl?.abort();
+      // });
 
       /* =====================
          FIM DA IMPLEMENTAÇÃO

@@ -9,6 +9,7 @@ import { AuthStore } from '../../../core/auth/store/auth.store';
 import { MatBadgeModule } from '@angular/material/badge';
 import { ServidoresStore } from '../../../features/servidor/store/servidor.store';
 import { ServidorService } from '../../../features/servidor/services/servidor.service';
+import { ChamadoNotificacaoStore } from '../../../features/notificacao/state/4. chamado-notificacao.store';
 
 @Component({
   selector: 'app-header',
@@ -53,16 +54,17 @@ import { ServidorService } from '../../../features/servidor/services/servidor.se
       </div>
 
       <div class="flex items-center justify-end gap-1 sm:gap-2 shrink-0 ml-auto">
-        @if (authStore.isAdmin()) {
+        @if (exibirBotaoNotificacoes()) {
           <button
-            (click)="navegarParaPendentes()"
+            (click)="onNotificacoesClick()"
             class="group !w-10 !h-10 sm:!w-12 sm:!h-12 flex justify-center items-center !text-gray-50 shrink-0"
             mat-icon-button
-            aria-label="Notificações">
+            [attr.aria-label]="notificacoesAriaLabel()"
+            [attr.title]="notificacoesAriaLabel()">
             <mat-icon
               aria-hidden="false"
-              [matBadge]="servidoresStore.totalPendentes()"
-              [matBadgeHidden]="servidoresStore.totalPendentes() === 0"
+              [matBadge]="totalBadge()"
+              [matBadgeHidden]="totalBadge() === 0"
               matBadgeColor="warn"
               class="group-hover:!text-white group-hover:scale-125 transition-all duration-200">
               notifications
@@ -148,8 +150,36 @@ import { ServidorService } from '../../../features/servidor/services/servidor.se
 export class HeaderComponent {
   protected readonly authStore = inject(AuthStore);
   protected readonly servidoresStore = inject(ServidoresStore);
+  protected readonly chamadoNotificacaoStore = inject(ChamadoNotificacaoStore);
   private readonly servidorService = inject(ServidorService);
   private readonly router = inject(Router);
+
+  // Sinais derivados para controle do botão e badge por perfil
+  protected readonly isModoNotificacaoChamados = computed(
+    () => !this.authStore.isAdmin() && this.authStore.canAcessarFilaManutencao()
+  );
+
+  protected readonly exibirBotaoNotificacoes = computed(
+    () => this.authStore.isAdmin() || this.authStore.canAcessarFilaManutencao()
+  );
+
+  protected readonly totalBadge = computed(() =>
+    this.isModoNotificacaoChamados()
+      ? this.chamadoNotificacaoStore.totalAtivos()
+      : this.servidoresStore.totalPendentes()
+  );
+
+  protected readonly notificacoesAriaLabel = computed(() => {
+    const total = this.totalBadge();
+    if (this.isModoNotificacaoChamados()) {
+      return total > 0
+        ? `Chamados atribuídos a você: ${total}`
+        : 'Nenhum chamado atribuído no momento';
+    }
+    return total > 0
+      ? `Servidores pendentes: ${total}`
+      : 'Nenhuma pendência no momento';
+  });
 
   protected readonly DEFAULT_PHOTO = '/img/default_photo.jpg';
 
@@ -188,6 +218,22 @@ export class HeaderComponent {
       this.hasFallbackFailed = true;
       this.photoUrl.set(this.servidorService.defaultFallbackPhoto);
     }
+  }
+
+  // Roteamento contextual do botão de notificações
+  onNotificacoesClick(): void {
+    if (this.isModoNotificacaoChamados()) {
+      this.navegarParaChamados();
+      return;
+    }
+    this.navegarParaPendentes();
+  }
+
+  navegarParaChamados(): void {
+    const responsavelId = this.chamadoNotificacaoStore.responsavelId();
+    this.router.navigate(['/manutencao/fila'], {
+      queryParams: responsavelId !== null ? { responsavelId } : {}
+    });
   }
 
   navegarParaPendentes(): void {

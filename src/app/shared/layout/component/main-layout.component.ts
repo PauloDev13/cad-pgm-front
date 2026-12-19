@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { NgClass } from '@angular/common';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { HeaderComponent } from './header.component';
 import { SidebarComponent } from './sidebar.component';
@@ -10,6 +10,8 @@ import { FooterComponent } from './footer.component';
 import { ServidoresStore } from '../../../features/servidor/store/servidor.store';
 import { NotificationService } from '../../service/NotificationSnackbar.service';
 import { AuthStore } from '../../../core/auth/store/auth.store';
+import { NotificationStreamService } from '../../../features/notificacao/services/notification-stream.service';
+import { ChamadoNotificacaoStore } from '../../../features/notificacao/state/4. chamado-notificacao.store';
 
 @Component({
   selector: 'app-main-layout',
@@ -63,6 +65,10 @@ export class MainLayoutComponent {
   private readonly authStore = inject(AuthStore);
   private readonly notificationService = inject(NotificationService);
   private readonly breakpointObserver = inject(BreakpointObserver);
+  // Injeção do stream SSE central e store global de chamados atribuídos
+  private readonly notificationStream = inject(NotificationStreamService);
+  private readonly chamadoNotificacaoStore = inject(ChamadoNotificacaoStore);
+  private readonly destroyRef = inject(DestroyRef);
 
   // Guarda o último valor do total de registro com Status = Pendente
   private lastValue = 0;
@@ -82,6 +88,44 @@ export class MainLayoutComponent {
       // desktop aberto (expandido), mobile fechado (gaveta oculta).
       this.isSidebarOpen.set(!this.isHandset());
     });
+
+    effect(() => {
+      const token = this.authStore.token();
+      const origin = this.authStore.sessionOrigin();
+      const isEquipeManutencao = this.authStore.canAcessarFilaManutencao(); // almoxarifado || tramitador
+
+      if (!token) {
+        this.notificationStream.disconnect();
+        this.chamadoNotificacaoStore.reset();
+        this.lastValue = 0;
+        return;
+      }
+
+      this.notificationStream.connect(token);
+
+      if (isEquipeManutencao && origin !== null) {
+        this.chamadoNotificacaoStore.carregarResumo({
+          exibirAvisoSePossuir: origin === 'login'
+        });
+        this.authStore.clearSessionOrigin();
+      }
+    });
+
+    this.notificationStream.events$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((event) => {
+        if (event.event === 'chamado-responsavel-update') {
+          this.chamadoNotificacaoStore.processarEventoSse(event.data);
+        }
+      });
+
+    this.notificationStream.reconnected$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        if (this.authStore.token() && this.authStore.canAcessarFilaManutencao()) {
+          this.chamadoNotificacaoStore.carregarResumo({ exibirAvisoSePossuir: false });
+        }
+      });
 
     effect(() => {
       // Pega o total de registros com o Status igual a "pendente"

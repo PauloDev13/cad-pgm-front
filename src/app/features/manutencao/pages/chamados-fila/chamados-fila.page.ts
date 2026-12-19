@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, inject, Injector, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, Injector, input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -59,7 +59,18 @@ export default class ChamadosFilaPage implements OnInit {
   private readonly dialog = inject(MatDialog);
   private readonly injector = inject(Injector);
 
+  // Recebe ?responsavelId=X da URL (mesmo padrão usado em ServidorListPage com statusId)
+  responsavelId = input<number | null>(null);
+
   constructor() {
+    // Aplica filtro de responsável automaticamente ao clicar no botão de notificações
+    effect(() => {
+      const id = this.responsavelId();
+      if (id !== null && id !== undefined) {
+        this.store.updateFiltros({ filtroResponsavelId: Number(id) });
+      }
+    });
+
     effect(() => {
       const params = this.store.queryParams();
       this.store.loadFilaGeral(params);

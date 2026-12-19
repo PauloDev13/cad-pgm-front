@@ -17,6 +17,7 @@ import {
   RequisicaoEcidade,
   ResponsavelComboResponseDTO
 } from '../models/manutencao-chamado.model';
+import { ResumoChamadosResponsavelResponseDTO } from '../../notificacao/models/notification-event.model';
 
 @Injectable({
   providedIn: 'root'
@@ -37,6 +38,13 @@ export class ManutencaoChamadoService {
     return this.http.patch<ChamadoDetalheResponseDTO>(
       `${this.baseUrl}/${id}/dados-administrativos`, payload
     ).pipe(catchError(customHandlerError));
+  }
+
+  // Consulta REST do resumo de chamados ativos para login, F5 e reconexão SSE
+  obterResumoChamadosResponsavel(): Observable<ResumoChamadosResponsavelResponseDTO> {
+    return this.http
+      .get<ResumoChamadosResponsavelResponseDTO>(`${this.baseUrl}/responsavel/resumo`)
+      .pipe(catchError(customHandlerError));
   }
 
   listarMeusChamados(page = 0, size = 10): Observable<PageResponse<ChamadoResumoResponseDTO>> {
