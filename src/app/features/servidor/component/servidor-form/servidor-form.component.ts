@@ -740,19 +740,21 @@ export class ServidorFormComponent implements OnInit {
     this.dominioService.aliasesResource.reload();
     this.dominioService.procuradoresResource.reload();
 
-    // Se não houver ID, não faz nada
-    // if (!this.currentServidorId()) return;
-
     // Se não houver ID, retorna a foto padrão, caso contrário, exibe a foto cadastradas
     if (!this.currentServidorId()) {
       this.photoUrl.set(this.DEFAULT_PHOTO);
     } else {
-      const url = await this.servidorService.loadPhotoServidor(this.currentServidorId()!);
+      // Exibe o toast "Servidor sem foto cadastrada" única e exclusivamente ao abrir o modal e
+      // m modo de edição (exclui CREATE e REACTIVATE)
+      const url = await this.servidorService.loadPhotoServidor(this.currentServidorId()!, {
+        onNotfound: () => {
+          if (this.isEdit) {
+            this.notificationService.warning('Servidor sem foto cadastrada', 'Foto');
+          }
+        }
+      });
       this.photoUrl.set(url);
     }
-
-    // Passa o ID atual do objeto servidor para o method que carrega a foto
-    // this.loadPhotoServidor(this.currentServidorId()!);
 
     if (this.payload) {
       this.inicializarFormularioComPayload();

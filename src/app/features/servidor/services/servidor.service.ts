@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { catchError, firstValueFrom, map, Observable } from 'rxjs';
 import { PageResponse } from '../../../shared/model/pagination.model';
@@ -133,15 +133,22 @@ export class ServidorService {
   }
 
   // Monta a URL da foto do Servidor a partir do seu ID
-  async loadPhotoServidor(id: number) {
-      return firstValueFrom(
-        this.downloadPhoto(id).pipe(
-          map((blob: Blob) => URL.createObjectURL(blob)),
-        )
-      ).catch((e) => {
-        customHandlerError(e);
+  async loadPhotoServidor(
+    id: number,
+    options?: { onNotfound?: () => void }
+  ): Promise<string> {
+    return firstValueFrom(
+      this.downloadPhoto(id).pipe(
+        map((blob: Blob) => URL.createObjectURL(blob))
+      )
+    ).catch((e) => {
+      if (e instanceof HttpErrorResponse && e.status === 404) {
+        options?.onNotfound?.();
         return this.DEFAULT_PHOTO;
-      });
+      }
+      customHandlerError(e);
+      return this.DEFAULT_PHOTO;
+    });
   }
 
   // SVG padrão codificado em data URI para dispensar requisições extras

@@ -9,7 +9,7 @@ import { AuthStore } from '../../../core/auth/store/auth.store';
 import { MatBadgeModule } from '@angular/material/badge';
 import { ServidoresStore } from '../../../features/servidor/store/servidor.store';
 import { ServidorService } from '../../../features/servidor/services/servidor.service';
-import { ChamadoNotificacaoStore } from '../../../features/notificacao/state/4. chamado-notificacao.store';
+import { ChamadoNotificacaoStore } from '../../../features/notificacao/state/chamado-notificacao.store';
 
 @Component({
   selector: 'app-header',

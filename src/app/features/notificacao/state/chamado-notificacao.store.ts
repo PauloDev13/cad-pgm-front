@@ -61,7 +61,13 @@ export const ChamadoNotificacaoStore = signalStore(
                     ? 'Você possui <strong>1 chamado</strong> atribuído sob sua responsabilidade.'
                     : `Você possui <strong>${resumo.totalAtivos} chamados</strong> atribuídos sob sua responsabilidade.`;
 
-                  notificationService.warning(msg, 'Chamados Atribuídos', { duration: 6000 });
+                  notificationService.warning(msg, 'Chamados Atribuídos', { duration: 5000 });
+                } else {
+                  notificationService.info(
+                    'Você não tem chamados sob sua responsabilidade.',
+                    'Chamados Atribuídos',
+                    { duration: 5000 }
+                  );
                 }
               },
               error: (err) => {

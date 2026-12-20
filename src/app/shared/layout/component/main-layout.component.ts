@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { NgClass } from '@angular/common';
 import { BreakpointObserver } from '@angular/cdk/layout';
@@ -11,7 +11,7 @@ import { ServidoresStore } from '../../../features/servidor/store/servidor.store
 import { NotificationService } from '../../service/NotificationSnackbar.service';
 import { AuthStore } from '../../../core/auth/store/auth.store';
 import { NotificationStreamService } from '../../../features/notificacao/services/notification-stream.service';
-import { ChamadoNotificacaoStore } from '../../../features/notificacao/state/4. chamado-notificacao.store';
+import { ChamadoNotificacaoStore } from '../../../features/notificacao/state/chamado-notificacao.store';
 
 @Component({
   selector: 'app-main-layout',
@@ -73,6 +73,9 @@ export class MainLayoutComponent {
   // Guarda o último valor do total de registro com Status = Pendente
   private lastValue = 0;
 
+  // Guarda o token já hidratado nesta instância para impedir disparo duplo no login sem bloquear novos F5
+  private lastHydratedToken: string | null = null;
+
   // Indica se a tela é mobile (até 767.98px). No mobile a SideBar vira "gaveta" sobre o conteúdo.
   isHandset = toSignal(
     this.breakpointObserver.observe(['(max-width: 767.98px)']).pipe(map((r) => r.matches)),
@@ -92,25 +95,34 @@ export class MainLayoutComponent {
     effect(() => {
       const token = this.authStore.token();
       const origin = this.authStore.sessionOrigin();
-      const isEquipeManutencao = this.authStore.canAcessarFilaManutencao(); // almoxarifado || tramitador
+      const isEquipeManutencao =
+        !this.authStore.isAdmin() && this.authStore.canAcessarFilaManutencao(); // almoxarifado || tramitador
 
       if (!token) {
         this.notificationStream.disconnect();
         this.chamadoNotificacaoStore.reset();
         this.lastValue = 0;
+        // Reseta a guarda de hidratação ao encerrar sessão
+        this.lastHydratedToken = null;
         return;
       }
 
       this.notificationStream.connect(token);
 
-      if (isEquipeManutencao && origin !== null) {
-        this.chamadoNotificacaoStore.carregarResumo({
-          exibirAvisoSePossuir: origin === 'login'
+      // Dispara resumo com alerta tanto no login ('login') quanto no refresh ('restore'), com
+      // proteção contra duplicidade e sem gerar loop reativo
+      if (isEquipeManutencao && origin !== null && this.lastHydratedToken !== token) {
+        this.lastHydratedToken = token;
+        untracked(() => {
+          this.chamadoNotificacaoStore.carregarResumo({
+            exibirAvisoSePossuir: true
+          });
+          this.authStore.clearSessionOrigin();
         });
-        this.authStore.clearSessionOrigin();
       }
     });
 
+    // Fluxo SSE em tempo real
     this.notificationStream.events$
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((event) => {
@@ -122,7 +134,9 @@ export class MainLayoutComponent {
     this.notificationStream.reconnected$
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
-        if (this.authStore.token() && this.authStore.canAcessarFilaManutencao()) {
+        if (this.authStore.token() &&
+          !this.authStore.isAdmin() &&
+          this.authStore.canAcessarFilaManutencao()) {
           this.chamadoNotificacaoStore.carregarResumo({ exibirAvisoSePossuir: false });
         }
       });
@@ -146,7 +160,7 @@ export class MainLayoutComponent {
         } else {
           // Se for menor, exibe mensagem informando não haver mais pendências
           this.notificationService.info(
-            `Não há mais Servidores com Status Pendente`,
+            `Não há mais Servidores com Status Pendente.`,
             'Aviso de Pendências', { duration: 3000 }
           );
         }

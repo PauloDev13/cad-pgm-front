@@ -44,17 +44,17 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(authReq).pipe(
     catchError((error: HttpErrorResponse) => {
 
-      if (error.error instanceof Blob && req.url.includes('/servidores/')) {
-        try {
-          error.error.text().then((text: string) => {
-            notificationService.warning('Servidor sem foto cadastrada');
-            console.log('Servidor sem foto cadastrada ' + text);
-          });
-        } catch {
-          notificationService.warning('Ocorreu um erro inesperado');
-        }
-        notificationService.warning('Servidor sem foto cadastrada');
-      }
+      // if (error.error instanceof Blob && req.url.includes('/servidores/')) {
+      // try {
+      //   error.error.text().then((text: string) => {
+      //     notificationService.warning('Servidor sem foto cadastrada');
+      //     console.log('Servidor sem foto cadastrada ' + text);
+      //   });
+      // } catch {
+      //   notificationService.warning('Ocorreu um erro inesperado');
+      // }
+      //   notificationService.warning('Servidor sem foto cadastrada');
+      // }
 
       // =========================================================================
       // 2. SESSÃO EXPIRADA NO BACKEND (Status 401)
