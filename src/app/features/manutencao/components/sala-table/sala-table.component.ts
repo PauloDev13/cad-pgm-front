@@ -45,7 +45,7 @@ import { LoadingComponent } from '../../../../shared/components/loading.componen
 
       <!-- Tabela -->
       <div class="overflow-y-auto overflow-x-auto flex-1 min-h-0 custom-scrollbar">
-        <table mat-table [dataSource]="data()" class="w-full">
+        <table mat-table [dataSource]="data()" class="w-full compact-table">
           <!-- ID -->
           <ng-container matColumnDef="id">
             <th mat-header-cell *matHeaderCellDef class="!w-16 !font-semibold text-gray-700 !px-3">
@@ -130,11 +130,14 @@ import { LoadingComponent } from '../../../../shared/components/loading.componen
             >
               Status
             </th>
-            <td mat-cell *matCellDef="let sala" class="text-center !px-3">
+            <td mat-cell *matCellDef="let sala" class="text-center !px-3 !py-0">
               <mat-slide-toggle
+                class="slide-toggle-compact"
                 color="primary"
                 [checked]="sala.ativo"
-                [matTooltip]="sala.ativo ? 'Sala ativa (clique para inativar)' : 'Sala inativa (clique para ativar)'"
+                [matTooltip]="sala.ativo
+                ? 'Sala ativa (clique para inativar)'
+                : 'Sala inativa (clique para ativar)'"
                 (change)="toggleStatus.emit({ sala, novoStatus: $event.checked })"
               />
             </td>

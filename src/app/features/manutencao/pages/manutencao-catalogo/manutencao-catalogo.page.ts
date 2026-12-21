@@ -130,7 +130,7 @@ import {
               class="border border-gray-200 rounded-lg flex flex-col flex-1 min-h-0 overflow-hidden bg-white"
             >
               <div class="overflow-y-auto overflow-x-auto flex-1 min-h-0 custom-scrollbar">
-                <table mat-table [dataSource]="store.categoriasPaginadas()" class="w-full">
+                <table mat-table [dataSource]="store.categoriasPaginadas()" class="w-full compact-table">
                   <ng-container matColumnDef="id">
                     <th
                       mat-header-cell
@@ -185,6 +185,7 @@ import {
                     </th>
                     <td mat-cell *matCellDef="let cat" class="text-center">
                       <mat-slide-toggle
+                        class="scale-80"
                         [checked]="cat.ativo"
                         (change)="toggleStatusCategoria(cat, $event.checked)"
                       >
@@ -290,7 +291,7 @@ import {
               class="border border-gray-200 rounded-lg flex flex-col flex-1 min-h-0 overflow-hidden bg-white"
             >
               <div class="overflow-y-auto overflow-x-auto flex-1 min-h-0 custom-scrollbar">
-                <table mat-table [dataSource]="store.subcategoriasPaginadas()" class="w-full">
+                <table mat-table [dataSource]="store.subcategoriasPaginadas()" class="w-full compact-table">
                   <!-- ID -->
                   <ng-container matColumnDef="id">
                     <th
@@ -338,7 +339,7 @@ import {
                             ? 'text-purple-700 bg-purple-100 border-purple-300'
                             : 'text-gray-500 bg-gray-50 border-gray-200'
                         "
-                        class="px-2.5 py-0.5 rounded-full text-xs font-medium border inline-block"
+                        class="px-1.5 py-0.5 rounded-full text-xs font-medium border inline-block"
                       >
                         {{ sub.requerTombamento ? 'Exige Tombo' : 'Não exige' }}
                       </span>
@@ -381,6 +382,7 @@ import {
                     </th>
                     <td mat-cell *matCellDef="let sub" class="text-center">
                       <mat-slide-toggle
+                        class="scale-80"
                         [checked]="sub.ativo"
                         (change)="toggleStatusSubcategoria(sub, $event.checked)"
                       >
@@ -507,7 +509,7 @@ import {
               class="border border-gray-200 rounded-lg flex flex-col flex-1 min-h-0 overflow-hidden bg-white"
             >
               <div class="overflow-y-auto overflow-x-auto flex-1 min-h-0 custom-scrollbar">
-                <table mat-table [dataSource]="store.tiposServicoPaginados()" class="w-full">
+                <table mat-table [dataSource]="store.tiposServicoPaginados()" class="w-full compact-table">
                   <ng-container matColumnDef="id">
                     <th
                       mat-header-cell
@@ -558,6 +560,7 @@ import {
                     </th>
                     <td mat-cell *matCellDef="let tipo" class="text-center">
                       <mat-slide-toggle
+                        class="scale-80"
                         [checked]="tipo.ativo"
                         (change)="toggleStatusTipo(tipo, $event.checked)"
                       >
@@ -629,10 +632,14 @@ import {
 export default class ManutencaoCatalogoPage implements OnInit {
   readonly categoriaSelecionadaId = signal<number | null>(null);
   protected readonly store = inject(ManutencaoStore);
+
+  // Computed
   readonly nomeSubcategoriaSelecionada = computed(() => {
     const id = this.store.filtroTipoServicoSubcategoriaId();
     return this.store.subcategoriasAtivasDropdown().find((sub) => sub.id === id) ?? null;
   });
+
+  // Computed
   readonly nomeCategoriaSelecionada = computed(() => {
     const id = this.store.filtroSubcategoriaCategoriaId();
     return this.store.categoriasAtivasDropdown().find((cat) => cat.id === id) ?? null;

@@ -233,3 +233,26 @@
     }
   }
 }
+
+.compact-table {
+  .mat-mdc-header-row {
+    height: 44px;
+  }
+
+  .mat-mdc-row {
+    height: 40px;
+  }
+
+  .mat-mdc-header-cell,
+  .mat-mdc-cell {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    vertical-align: middle;
+  }
+}
+
+
+.slide-toggle-compact {
+  transform: scale(0.80) !important;
+  transform-origin: center !important;
+}
