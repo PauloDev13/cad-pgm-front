@@ -28,6 +28,7 @@ import {
 import {
   CustomAutocompleteComponent
 } from '../../../../shared/components/custom-autocomplete/custom-autocomplete.component';
+import { LoadingComponent } from '../../../../shared/components/loading.component/loading.component';
 
 @Component({
   selector: 'app-manutencao-catalogo',
@@ -50,7 +51,8 @@ import {
     MatTooltipModule,
     MatDialogModule,
     MatPaginatorModule,
-    CustomAutocompleteComponent
+    CustomAutocompleteComponent,
+    LoadingComponent
   ],
   template: `
     <!--   Atribui as variáveis 'nomeSubcategoria' e 'nomeCategoria' os valores retornados pelos 'computeds'
@@ -68,7 +70,7 @@ import {
             Catálogo de Serviços de Manutenção
           </h1>
           <p class="text-sm text-gray-500 mt-1">
-            Gerencie as categorias e os tipos de serviços disponíveis
+            Gerencie os grupos de demanda, as categorias e os tipos de serviços disponíveis
           </p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -112,10 +114,23 @@ import {
         animationDuration="200ms"
         class="bg-white rounded-xl shadow-sm border border-gray-200 p-2 flex-1 flex flex-col min-h-0"
       >
+
         <!-- ========================================== -->
         <!-- ABA 1: GRUPO DE DEMANDA               -->
         <!-- ========================================== -->
         <mat-tab label="GRUPO DE DEMANDA">
+
+          <!-- Loading Overlay -->
+          <div
+            class="absolute inset-0 z-50 bg-white/60 flex justify-center items-center backdrop-blur-sm
+                transition-opacity duration-400"
+            [class.opacity-0]="!store.isLoading()"
+            [class.opacity-100]="store.isLoading()"
+            [class.pointer-events-none]="!store.isLoading()"
+          >
+            <app-loading [isLoading]="true" />
+          </div>
+
           <div class="p-4 flex flex-col flex-1 min-h-0 h-full">
             <div class="flex justify-between items-center mb-3 shrink-0">
               <div>

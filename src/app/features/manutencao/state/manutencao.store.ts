@@ -274,7 +274,7 @@ export const ManutencaoStore = signalStore(
             tapResponse({
               next: (res) => patchState(store, {
                 categoriasPaginadas: res.content,
-                catalogoTotalElements: res.page?.totalElements,
+                catalogoTotalElements: res.page?.totalElements ?? res.totalElements ?? 0,
                 isLoading: false
               }),
               error: (err) => {

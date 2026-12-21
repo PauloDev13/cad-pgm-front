@@ -90,7 +90,10 @@ import { TipoMovelFormDialogComponent } from '../../component/tipo-movel-form-di
         </div>
 
         <div class="overflow-y-auto overflow-x-auto flex-1 min-h-0 custom-scrollbar">
-          <table mat-table [dataSource]="store.tipos()" class="w-full">
+          <table
+            mat-table
+            [dataSource]="store.tipos()"
+            class="w-full compact-table">
             <ng-container matColumnDef="id">
               <th mat-header-cell *matHeaderCellDef class="!w-16 !font-semibold text-gray-700">ID</th>
               <td mat-cell *matCellDef="let tipo" class="font-mono text-gray-600">{{ tipo.id }}</td>
@@ -112,6 +115,7 @@ import { TipoMovelFormDialogComponent } from '../../component/tipo-movel-form-di
               </th>
               <td mat-cell *matCellDef="let tipo" class="text-center">
                 <mat-slide-toggle
+                  class="scale-80"
                   [checked]="tipo.ativo"
                   (change)="toggleStatus(tipo, $event.checked)"
                 />

@@ -37,7 +37,7 @@ import { ESTADO_CONSERVACAO_BADGE_CLASSES, EstadoConservacao } from '../../model
       </div>
 
       <div class="overflow-x-auto overflow-y-auto w-full flex-1 min-h-0 custom-scrollbar">
-        <table mat-table [dataSource]="data()" class="w-full">
+        <table mat-table [dataSource]="data()" class="w-full compact-table">
           <!-- Tombo -->
           <ng-container matColumnDef="numeroTombo">
             <th mat-header-cell *matHeaderCellDef class="!font-semibold text-gray-800 !text-sm !px-3">

@@ -89,7 +89,10 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
         </div>
 
         <div class="overflow-y-auto overflow-x-auto flex-1 min-h-0 custom-scrollbar">
-          <table mat-table [dataSource]="store.caracteristicas()" class="w-full">
+          <table
+            mat-table
+            [dataSource]="store.caracteristicas()"
+            class="w-full compact-table">
             <ng-container matColumnDef="id">
               <th mat-header-cell *matHeaderCellDef class="!w-16 !font-semibold text-gray-700">ID</th>
               <td mat-cell *matCellDef="let item" class="font-mono text-gray-600">{{ item.id }}</td>
@@ -111,6 +114,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
               </th>
               <td mat-cell *matCellDef="let item" class="text-center">
                 <mat-slide-toggle
+                  class="scale-80"
                   [checked]="item.ativo"
                   (change)="toggleStatus(item, $event.checked)"
                 />
